@@ -17,81 +17,13 @@
    <string notr="true">background-color: rgb(24, 24, 29);</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="RoverWheelWidget" name="roverwheelwidget" native="true">
-    <property name="geometry">
-     <rect>
-      <x>-30</x>
-      <y>10</y>
-      <width>301</width>
-      <height>421</height>
-     </rect>
-    </property>
-    <widget class="QLabel" name="FrontLeftEncoderText">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>40</y>
-       <width>67</width>
-       <height>17</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">color: rgb(227, 30, 3);
-font: 1000 14pt &quot;FreeMono&quot;;
-/* qproperty-alignment: AlignCenter; */
-background-color: transparent;
-</string>
-     </property>
-     <property name="text">
-      <string>0</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="BackLeftEncoderText">
-     <property name="geometry">
-      <rect>
-       <x>50</x>
-       <y>340</y>
-       <width>67</width>
-       <height>17</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">color: rgb(227, 30, 3);
-font: 1000 14pt &quot;FreeMono&quot;;
-/* qproperty-alignment: AlignCenter; */
-background-color: transparent;</string>
-     </property>
-     <property name="text">
-      <string>0</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="FrontRightEncoderText">
-     <property name="geometry">
-      <rect>
-       <x>290</x>
-       <y>40</y>
-       <width>67</width>
-       <height>17</height>
-      </rect>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">color: rgb(227, 30, 3);
-font: 1000 14pt &quot;FreeMono&quot;;
-/* qproperty-alignment: AlignCenter; */
-background-color: transparent;</string>
-     </property>
-     <property name="text">
-      <string>0</string>
-     </property>
-    </widget>
-   </widget>
    <widget class="QWebEngineView" name="webEngineView">
     <property name="geometry">
      <rect>
-      <x>20</x>
-      <y>520</y>
-      <width>621</width>
-      <height>341</height>
+      <x>10</x>
+      <y>70</y>
+      <width>501</width>
+      <height>251</height>
      </rect>
     </property>
     <property name="url">
@@ -100,305 +32,40 @@ background-color: transparent;</string>
      </url>
     </property>
    </widget>
-   <widget class="QTableView" name="csvFile">
-    <property name="geometry">
-     <rect>
-      <x>650</x>
-      <y>10</y>
-      <width>351</width>
-      <height>261</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QTableView {            
-    gridline-color: transparent;        /* Grid lines between cells */
-    selection-color: rgb(119, 118, 123);          /* Selected cell text */
-    border: 2px solid rgb(227, 30, 3);          /* Border around entire table */
-	font: 1000 10pt &quot;FreeMono&quot;;
-   border-radius: 10px;
-}
-
-QTableView:item {
-	color: rgb(227, 30, 3); 
-}
-
-QTableView::item:selected {
-    background-color: rgb(227, 30, 3);
-    color: rgb(119, 118, 123);                      
-}
-
-QHeaderView::section {
-    background-color: rgb(119, 118, 123);        /* Background color */
-   	color: rgb(24, 24, 29);                   /* Text color */
-	font: 1200 12pt &quot;FreeMono&quot;;
-    text-align: center;               /* Text alignment */
-}
-
-QTableView QLineEdit {
-    background-color: rgb(227, 30, 3);
-    color: rgb(24, 24, 29);
-    border: 2px solid #555;
-    selection-background-color: #ff6b6b;
-}
-</string>
-    </property>
-   </widget>
-   <widget class="QGroupBox" name="colorGroupBox">
-    <property name="geometry">
-     <rect>
-      <x>1010</x>
-      <y>10</y>
-      <width>161</width>
-      <height>261</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QGroupBox {
-	border: 2px solid rgb(227, 30, 3);
-	border-radius: 10px;
-	margin-top: 0.5ex;
-	font-size: 24px;
-	font-weight: bold;
-	font: 700 20pt &quot;Uroob&quot;;
-}
-
-QGroupBox::title {
-	color: rgb(227, 30, 3);
-	subcontrol-origin: margin;
-	subcontrol-position: top-left;
-	padding: 0 10px;
-	font-weight: bold;
-}</string>
-    </property>
-    <property name="title">
-     <string>Color</string>
-    </property>
-    <layout class="QGridLayout" name="gridLayout">
-     <item row="0" column="1">
-      <widget class="QPushButton" name="greenButton">
-       <property name="styleSheet">
-        <string notr="true">QPushButton {
-    background-color: rgb(31, 249, 12);
-    color: white;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #45a049;
-}
-</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="0">
-      <widget class="QPushButton" name="redButton">
-       <property name="styleSheet">
-        <string notr="true">QPushButton {
-    background-color: rgb(246, 11, 11);
-    color: white;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #45a049;
-}
-</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="1">
-      <widget class="QPushButton" name="blueButton">
-       <property name="styleSheet">
-        <string notr="true">QPushButton {
-    background-color: rgb(8, 46, 244);
-    color: white;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #45a049;
-}
-</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="0">
-      <widget class="QPushButton" name="orangeButton">
-       <property name="styleSheet">
-        <string notr="true">QPushButton {
-    background-color: rgb(251, 130, 5);
-    color: white;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #45a049;
-}
-</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </item>
-     <item row="2" column="0">
-      <widget class="QPushButton" name="purpleButton">
-       <property name="styleSheet">
-        <string notr="true">QPushButton {
-    background-color:rgb(198, 19, 227);
-    color: white;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #45a049;
-}
-</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </item>
-     <item row="2" column="1">
-      <widget class="QPushButton" name="yellowButton">
-       <property name="styleSheet">
-        <string notr="true">QPushButton {
-    background-color: rgb(255, 243, 14);
-    color: white;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-weight: bold;
-}
-
-QPushButton:hover {
-    background-color: #45a049;
-}
-</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </widget>
-   <widget class="QLabel" name="BackRightEncoderText">
-    <property name="geometry">
-     <rect>
-      <x>260</x>
-      <y>350</y>
-      <width>67</width>
-      <height>17</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">color: rgb(227, 30, 3);
-font: 1000 14pt &quot;FreeMono&quot;;
-/* qproperty-alignment: AlignCenter; */
-background-color: transparent;</string>
-    </property>
-    <property name="text">
-     <string>0</string>
-    </property>
-   </widget>
    <widget class="QGroupBox" name="cameraPanel">
     <property name="geometry">
      <rect>
-      <x>660</x>
-      <y>280</y>
+      <x>0</x>
+      <y>370</y>
       <width>511</width>
-      <height>271</height>
+      <height>281</height>
      </rect>
     </property>
     <property name="styleSheet">
      <string notr="true">QGroupBox {
-	border: 2px solid rgb(227, 30, 3);
-	border-radius: 10px;
-	margin-top: 0.5ex;
-	font-size: 24px;
-	font-weight: bold;
-	font: 700 20pt &quot;Uroob&quot;;
+    border: 2px solid rgb(227, 30, 3);
+    border-radius: 10px;
+    margin-top: 20px; 
+    font: 600 24pt &quot;Dhurjati&quot;;
 }
 
 QGroupBox::title {
-	color: rgb(227, 30, 3);
-	subcontrol-origin: margin;
-	subcontrol-position: top-left;
-	padding: 0 10px;
-	font-weight: bold;
+    color: rgb(227, 30, 3);
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    left: 10px;
+    top: 2px;
+    background-color: rgb(24, 24, 27); 
+    padding-left: 5px;
+    padding-right: 5px;
 }</string>
     </property>
     <property name="title">
      <string>Camera Panel</string>
     </property>
     <layout class="QGridLayout" name="gridLayout_2">
-     <item row="1" column="1">
-      <widget class="QSlider" name="brightnessSlider1">
-       <property name="maximumSize">
-        <size>
-         <width>100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">
-/* The filled part (left of handle) */
-QSlider::sub-page:horizontal {
-background: rgb(227, 30, 3);
-border-radius: 4px;
-}
-
-/* The unfilled part (right of handle) */
-QSlider::add-page:horizontal {
-background: #575757;
-border-radius: 4px;
-}</string>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-     <item row="6" column="0">
-      <widget class="QLabel" name="zoomLabel2">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>25</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 500 15pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignLeft;</string>
-       </property>
-       <property name="text">
-        <string>Zoom</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="0">
-      <widget class="QLabel" name="brightnessLabel1">
+     <item row="1" column="2">
+      <widget class="QLabel" name="brightnessLabel3">
        <property name="minimumSize">
         <size>
          <width>0</width>
@@ -408,7 +75,7 @@ qproperty-alignment: AlignLeft;</string>
        <property name="maximumSize">
         <size>
          <width>16777215</width>
-         <height>35</height>
+         <height>30</height>
         </size>
        </property>
        <property name="styleSheet">
@@ -421,8 +88,8 @@ qproperty-alignment: AlignLeft;</string>
        </property>
       </widget>
      </item>
-     <item row="7" column="1">
-      <widget class="QSlider" name="contrastSlider2">
+     <item row="7" column="3">
+      <widget class="QSlider" name="contrastSlider4">
        <property name="maximumSize">
         <size>
          <width>100</width>
@@ -447,8 +114,32 @@ QSlider::add-page:horizontal {
        </property>
       </widget>
      </item>
-     <item row="2" column="0">
-      <widget class="QLabel" name="zoomLabel1">
+     <item row="2" column="2">
+      <widget class="QLabel" name="zoomLabel3">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 500 15pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignLeft;</string>
+       </property>
+       <property name="text">
+        <string>Zoom</string>
+       </property>
+      </widget>
+     </item>
+     <item row="7" column="0">
+      <widget class="QLabel" name="contrastLabel2">
        <property name="minimumSize">
         <size>
          <width>0</width>
@@ -461,7 +152,7 @@ font: 500 15pt &quot;FreeMono&quot;;
 qproperty-alignment: AlignLeft;</string>
        </property>
        <property name="text">
-        <string>Zoom</string>
+        <string>Contrast</string>
        </property>
       </widget>
      </item>
@@ -491,6 +182,156 @@ QSlider::add-page:horizontal {
        </property>
       </widget>
      </item>
+     <item row="7" column="2">
+      <widget class="QLabel" name="contrastLabel4">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 500 15pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignLeft;</string>
+       </property>
+       <property name="text">
+        <string>Contrast</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="3">
+      <widget class="QSlider" name="brightnessSlider3">
+       <property name="maximumSize">
+        <size>
+         <width>100</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* The filled part (left of handle) */
+QSlider::sub-page:horizontal {
+    background: rgb(227, 30, 3); /* Darker green fill */
+    border-radius: 4px;
+}
+
+/* The unfilled part (right of handle) */
+QSlider::add-page:horizontal {
+    background: #575757;
+    border-radius: 4px;
+}</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="3">
+      <widget class="QSlider" name="zoomSlider4">
+       <property name="maximumSize">
+        <size>
+         <width>100</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* The filled part (left of handle) */
+QSlider::sub-page:horizontal {
+    background: rgb(227, 30, 3); /* Darker green fill */
+    border-radius: 4px;
+}
+
+/* The unfilled part (right of handle) */
+QSlider::add-page:horizontal {
+    background: #575757;
+    border-radius: 4px;
+}</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="2">
+      <widget class="QLabel" name="contrastLabel3">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 500 15pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignLeft;</string>
+       </property>
+       <property name="text">
+        <string>Contrast</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="3">
+      <widget class="QSlider" name="contrastSlider3">
+       <property name="maximumSize">
+        <size>
+         <width>100</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* The filled part (left of handle) */
+QSlider::sub-page:horizontal {
+    background: rgb(227, 30, 3); /* Darker green fill */
+    border-radius: 4px;
+}
+
+/* The unfilled part (right of handle) */
+QSlider::add-page:horizontal {
+    background: #575757;
+    border-radius: 4px;
+}</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="2">
+      <widget class="QLabel" name="brightnessLabel4">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 500 15pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignLeft;</string>
+       </property>
+       <property name="text">
+        <string>Brightness</string>
+       </property>
+      </widget>
+     </item>
      <item row="3" column="0">
       <widget class="QLabel" name="contrastLabel1">
        <property name="minimumSize">
@@ -509,8 +350,160 @@ qproperty-alignment: AlignLeft;</string>
        </property>
       </widget>
      </item>
-     <item row="6" column="1">
-      <widget class="QSlider" name="zoomSlider2">
+     <item row="1" column="0">
+      <widget class="QLabel" name="brightnessLabel1">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>35</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 500 15pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignLeft;</string>
+       </property>
+       <property name="text">
+        <string>Brightness</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="2">
+      <widget class="QLabel" name="cameraTitleLabel3">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>35</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 15pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignLeft
+;</string>
+       </property>
+       <property name="text">
+        <string>Camera 3</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QSlider" name="brightnessSlider1">
+       <property name="maximumSize">
+        <size>
+         <width>100</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">
+/* The filled part (left of handle) */
+QSlider::sub-page:horizontal {
+background: rgb(227, 30, 3);
+border-radius: 4px;
+}
+
+/* The unfilled part (right of handle) */
+QSlider::add-page:horizontal {
+background: #575757;
+border-radius: 4px;
+}</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="3">
+      <widget class="QSlider" name="brightnessSlider4">
+       <property name="maximumSize">
+        <size>
+         <width>100</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* The filled part (left of handle) */
+QSlider::sub-page:horizontal {
+    background: rgb(227, 30, 3); /* Darker green fill */
+    border-radius: 4px;
+}
+
+/* The unfilled part (right of handle) */
+QSlider::add-page:horizontal {
+    background: #575757;
+    border-radius: 4px;
+}</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="7" column="1">
+      <widget class="QSlider" name="contrastSlider2">
+       <property name="maximumSize">
+        <size>
+         <width>100</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* The filled part (left of handle) */
+QSlider::sub-page:horizontal {
+    background: rgb(227, 30, 3); /* Darker green fill */
+    border-radius: 4px;
+}
+
+/* The unfilled part (right of handle) */
+QSlider::add-page:horizontal {
+    background: #575757;
+    border-radius: 4px;
+}</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="2">
+      <widget class="QLabel" name="zoomLabel4">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>25</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>30</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 500 15pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignLeft;</string>
+       </property>
+       <property name="text">
+        <string>Zoom</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="3">
+      <widget class="QSlider" name="zoomSlider3">
        <property name="maximumSize">
         <size>
          <width>100</width>
@@ -586,18 +579,12 @@ QSlider::add-page:horizontal {
        </property>
       </widget>
      </item>
-     <item row="1" column="2">
-      <widget class="QLabel" name="brightnessLabel3">
+     <item row="6" column="0">
+      <widget class="QLabel" name="zoomLabel2">
        <property name="minimumSize">
         <size>
          <width>0</width>
          <height>25</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>30</height>
         </size>
        </property>
        <property name="styleSheet">
@@ -606,7 +593,33 @@ font: 500 15pt &quot;FreeMono&quot;;
 qproperty-alignment: AlignLeft;</string>
        </property>
        <property name="text">
-        <string>Brightness</string>
+        <string>Zoom</string>
+       </property>
+      </widget>
+     </item>
+     <item row="6" column="1">
+      <widget class="QSlider" name="zoomSlider2">
+       <property name="maximumSize">
+        <size>
+         <width>100</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* The filled part (left of handle) */
+QSlider::sub-page:horizontal {
+    background: rgb(227, 30, 3); /* Darker green fill */
+    border-radius: 4px;
+}
+
+/* The unfilled part (right of handle) */
+QSlider::add-page:horizontal {
+    background: #575757;
+    border-radius: 4px;
+}</string>
+       </property>
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
       </widget>
      </item>
@@ -632,30 +645,6 @@ qproperty-alignment: AlignLeft
        </property>
        <property name="text">
         <string>Camera 1</string>
-       </property>
-      </widget>
-     </item>
-     <item row="3" column="2">
-      <widget class="QLabel" name="contrastLabel3">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>25</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>30</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 500 15pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignLeft;</string>
-       </property>
-       <property name="text">
-        <string>Contrast</string>
        </property>
       </widget>
      </item>
@@ -685,43 +674,12 @@ QSlider::add-page:horizontal {
        </property>
       </widget>
      </item>
-     <item row="0" column="2">
-      <widget class="QLabel" name="cameraTitleLabel3">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>30</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>35</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 15pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignLeft
-;</string>
-       </property>
-       <property name="text">
-        <string>Camera 3</string>
-       </property>
-      </widget>
-     </item>
-     <item row="2" column="2">
-      <widget class="QLabel" name="zoomLabel3">
+     <item row="2" column="0">
+      <widget class="QLabel" name="zoomLabel1">
        <property name="minimumSize">
         <size>
          <width>0</width>
          <height>25</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>30</height>
         </size>
        </property>
        <property name="styleSheet">
@@ -752,102 +710,6 @@ qproperty-alignment: AlignLeft;</string>
        </property>
       </widget>
      </item>
-     <item row="7" column="0">
-      <widget class="QLabel" name="contrastLabel2">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>25</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 500 15pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignLeft;</string>
-       </property>
-       <property name="text">
-        <string>Contrast</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="3">
-      <widget class="QSlider" name="brightnessSlider3">
-       <property name="maximumSize">
-        <size>
-         <width>100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* The filled part (left of handle) */
-QSlider::sub-page:horizontal {
-    background: rgb(227, 30, 3); /* Darker green fill */
-    border-radius: 4px;
-}
-
-/* The unfilled part (right of handle) */
-QSlider::add-page:horizontal {
-    background: #575757;
-    border-radius: 4px;
-}</string>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-     <item row="2" column="3">
-      <widget class="QSlider" name="zoomSlider3">
-       <property name="maximumSize">
-        <size>
-         <width>100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* The filled part (left of handle) */
-QSlider::sub-page:horizontal {
-    background: rgb(227, 30, 3); /* Darker green fill */
-    border-radius: 4px;
-}
-
-/* The unfilled part (right of handle) */
-QSlider::add-page:horizontal {
-    background: #575757;
-    border-radius: 4px;
-}</string>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-     <item row="3" column="3">
-      <widget class="QSlider" name="contrastSlider3">
-       <property name="maximumSize">
-        <size>
-         <width>100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* The filled part (left of handle) */
-QSlider::sub-page:horizontal {
-    background: rgb(227, 30, 3); /* Darker green fill */
-    border-radius: 4px;
-}
-
-/* The unfilled part (right of handle) */
-QSlider::add-page:horizontal {
-    background: #575757;
-    border-radius: 4px;
-}</string>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
      <item row="4" column="2">
       <widget class="QLabel" name="cameraTitleLabel4">
        <property name="minimumSize">
@@ -873,165 +735,15 @@ qproperty-alignment: AlignLeft
        </property>
       </widget>
      </item>
-     <item row="5" column="2">
-      <widget class="QLabel" name="brightnessLabel4">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>25</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>30</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 500 15pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignLeft;</string>
-       </property>
-       <property name="text">
-        <string>Brightness</string>
-       </property>
-      </widget>
-     </item>
-     <item row="6" column="2">
-      <widget class="QLabel" name="zoomLabel4">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>25</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>30</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 500 15pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignLeft;</string>
-       </property>
-       <property name="text">
-        <string>Zoom</string>
-       </property>
-      </widget>
-     </item>
-     <item row="7" column="2">
-      <widget class="QLabel" name="contrastLabel4">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>25</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>16777215</width>
-         <height>30</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 500 15pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignLeft;</string>
-       </property>
-       <property name="text">
-        <string>Contrast</string>
-       </property>
-      </widget>
-     </item>
-     <item row="5" column="3">
-      <widget class="QSlider" name="brightnessSlider4">
-       <property name="maximumSize">
-        <size>
-         <width>100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* The filled part (left of handle) */
-QSlider::sub-page:horizontal {
-    background: rgb(227, 30, 3); /* Darker green fill */
-    border-radius: 4px;
-}
-
-/* The unfilled part (right of handle) */
-QSlider::add-page:horizontal {
-    background: #575757;
-    border-radius: 4px;
-}</string>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-     <item row="6" column="3">
-      <widget class="QSlider" name="zoomSlider4">
-       <property name="maximumSize">
-        <size>
-         <width>100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* The filled part (left of handle) */
-QSlider::sub-page:horizontal {
-    background: rgb(227, 30, 3); /* Darker green fill */
-    border-radius: 4px;
-}
-
-/* The unfilled part (right of handle) */
-QSlider::add-page:horizontal {
-    background: #575757;
-    border-radius: 4px;
-}</string>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
-     <item row="7" column="3">
-      <widget class="QSlider" name="contrastSlider4">
-       <property name="maximumSize">
-        <size>
-         <width>100</width>
-         <height>16777215</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* The filled part (left of handle) */
-QSlider::sub-page:horizontal {
-    background: rgb(227, 30, 3); /* Darker green fill */
-    border-radius: 4px;
-}
-
-/* The unfilled part (right of handle) */
-QSlider::add-page:horizontal {
-    background: #575757;
-    border-radius: 4px;
-}</string>
-       </property>
-       <property name="orientation">
-        <enum>Qt::Orientation::Horizontal</enum>
-       </property>
-      </widget>
-     </item>
     </layout>
    </widget>
    <widget class="QGroupBox" name="CurrentRoverStatus">
     <property name="geometry">
      <rect>
-      <x>340</x>
-      <y>0</y>
-      <width>291</width>
-      <height>250</height>
+      <x>530</x>
+      <y>60</y>
+      <width>301</width>
+      <height>200</height>
      </rect>
     </property>
     <property name="minimumSize">
@@ -1048,50 +760,27 @@ QSlider::add-page:horizontal {
     </property>
     <property name="styleSheet">
      <string notr="true">QGroupBox {
-	border: 2px solid rgb(227, 30, 3);
-	border-radius: 10px;
-	margin-top: 0.5ex;
-	font-size: 24px;
-	font-weight: bold;
-	font: 700 20pt &quot;Uroob&quot;;
+    border: 2px solid rgb(227, 30, 3);
+    border-radius: 10px;
+    margin-top: 20px; 
+    font: 600 24pt &quot;Dhurjati&quot;;
 }
 
 QGroupBox::title {
-	color: rgb(227, 30, 3);
-	subcontrol-origin: margin;
-	subcontrol-position: top-left;
-	padding: 0 10px;
-	font-weight: bold;
+    color: rgb(227, 30, 3);
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    left: 10px;
+    top: 2px;
+    background-color: rgb(24, 24, 27); 
+    padding-left: 5px;
+    padding-right: 5px;
 }</string>
     </property>
     <property name="title">
      <string>Rover Info</string>
     </property>
     <layout class="QGridLayout" name="gridLayout_3">
-     <item row="3" column="1">
-      <widget class="QLabel" name="ConfigValueLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>DRIVE</string>
-       </property>
-      </widget>
-     </item>
-     <item row="2" column="0">
-      <widget class="QLabel" name="OmegaNameLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>Omega</string>
-       </property>
-      </widget>
-     </item>
      <item row="0" column="0">
       <widget class="QLabel" name="ModeNameLabel">
        <property name="styleSheet">
@@ -1104,67 +793,7 @@ qproperty-alignment: AlignCenter;</string>
        </property>
       </widget>
      </item>
-     <item row="5" column="0">
-      <widget class="QLabel" name="GPSNameLabel_2">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>LON</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="0">
-      <widget class="QLabel" name="VelocityNameLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>Velocity</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="1">
-      <widget class="QLabel" name="ModeValueLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>0</string>
-       </property>
-      </widget>
-     </item>
-     <item row="3" column="0">
-      <widget class="QLabel" name="CurrentSettingNameLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>Config</string>
-       </property>
-      </widget>
-     </item>
-     <item row="4" column="0">
-      <widget class="QLabel" name="GPSNameLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>LAT</string>
-       </property>
-      </widget>
-     </item>
-     <item row="4" column="1">
+     <item row="3" column="1">
       <widget class="QLabel" name="GPSValuesLabel">
        <property name="styleSheet">
         <string notr="true">color: rgb(119, 118, 123);
@@ -1200,7 +829,7 @@ qproperty-alignment: AlignCenter;</string>
        </property>
       </widget>
      </item>
-     <item row="5" column="1">
+     <item row="4" column="1">
       <widget class="QLabel" name="GPSValuesLabel_2">
        <property name="styleSheet">
         <string notr="true">color: rgb(119, 118, 123);
@@ -1212,15 +841,178 @@ qproperty-alignment: AlignCenter;</string>
        </property>
       </widget>
      </item>
+     <item row="4" column="0">
+      <widget class="QLabel" name="GPSNameLabel_2">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>Longitude</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="GPSNameLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>Latitude</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QLabel" name="ModeValueLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="VelocityNameLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>Velocity</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="OmegaNameLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>Omega</string>
+       </property>
+      </widget>
+     </item>
     </layout>
+   </widget>
+   <widget class="QPushButton" name="KillSwitchButton">
+    <property name="geometry">
+     <rect>
+      <x>310</x>
+      <y>330</y>
+      <width>201</width>
+      <height>29</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: rgb(241, 8, 8);
+    color:  white;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid rgb(119, 118, 123);
+}
+
+QPushButton:pressed {
+    background-color:  rgb(24, 24, 29);
+    color: rgb(241, 8, 8);
+}</string>
+    </property>
+    <property name="text">
+     <string>Kill Switch</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="autologButton">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>330</y>
+      <width>131</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: rgb(227, 30, 3);
+    color:  rgb(24, 24, 29);
+    border-radius: 8px;
+    font-weight: bold;
+    border: 3px solid rgb(119, 118, 123);
+}
+
+QPushButton:checked {
+    background-color:  rgb(24, 24, 29);
+    color: rgb(227, 30, 3);
+
+}
+
+</string>
+    </property>
+    <property name="text">
+     <string>AUTOLOG</string>
+    </property>
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <property name="checked">
+     <bool>false</bool>
+    </property>
+   </widget>
+   <widget class="QStatusBar" name="statusbar">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>3</width>
+      <height>22</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="sendButton">
+    <property name="geometry">
+     <rect>
+      <x>160</x>
+      <y>330</y>
+      <width>131</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    background-color: rgb(8, 46, 244);
+    color:  rgb(24, 24, 29);
+    border-radius: 8px;
+    font-weight: bold;
+    border: 3px solid rgb(119, 118, 123);
+}
+
+QPushButton:checked {
+    background-color:  rgb(24, 24, 29);
+    color: rgb(227, 30, 3);
+
+}
+
+</string>
+    </property>
+    <property name="text">
+     <string>SEND</string>
+    </property>
    </widget>
    <widget class="NetMapWidget" name="NetMapWidgetWidget" native="true">
     <property name="geometry">
      <rect>
-      <x>338</x>
-      <y>250</y>
-      <width>291</width>
-      <height>258</height>
+      <x>850</x>
+      <y>10</y>
+      <width>301</width>
+      <height>251</height>
      </rect>
     </property>
     <property name="minimumSize">
@@ -1276,126 +1068,27 @@ QWidget {
 </string>
     </property>
    </widget>
-   <widget class="QPushButton" name="KillSwitchButton">
-    <property name="geometry">
-     <rect>
-      <x>310</x>
-      <y>870</y>
-      <width>299</width>
-      <height>29</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QPushButton {
-    background-color: rgb(241, 8, 8);
-    color:  white;
-    border-radius: 8px;
-    font-weight: bold;
-    border: 1px solid rgb(119, 118, 123);
-}
-
-QPushButton:pressed {
-    background-color:  rgb(24, 24, 29);
-    color: rgb(241, 8, 8);
-}</string>
-    </property>
-    <property name="text">
-     <string>Kill Switch</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="autologButton">
-    <property name="geometry">
-     <rect>
-      <x>20</x>
-      <y>870</y>
-      <width>131</width>
-      <height>31</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QPushButton {
-    background-color: rgb(227, 30, 3);
-    color:  rgb(24, 24, 29);
-    border-radius: 8px;
-    font-weight: bold;
-    border: 3px solid rgb(119, 118, 123);
-}
-
-QPushButton:checked {
-    background-color:  rgb(24, 24, 29);
-    color: rgb(227, 30, 3);
-
-}
-
-</string>
-    </property>
-    <property name="text">
-     <string>AUTOLOG</string>
-    </property>
-    <property name="checkable">
-     <bool>true</bool>
-    </property>
-    <property name="checked">
-     <bool>false</bool>
-    </property>
-   </widget>
-   <widget class="QStatusBar" name="statusbar">
+   <widget class="QLabel" name="titleLabel">
     <property name="geometry">
      <rect>
       <x>0</x>
-      <y>0</y>
-      <width>3</width>
-      <height>22</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="sendButton">
-    <property name="geometry">
-     <rect>
-      <x>160</x>
-      <y>870</y>
-      <width>131</width>
-      <height>31</height>
+      <y>10</y>
+      <width>711</width>
+      <height>71</height>
      </rect>
     </property>
     <property name="styleSheet">
-     <string notr="true">QPushButton {
-    background-color: rgb(8, 46, 244);
-    color:  rgb(24, 24, 29);
-    border-radius: 8px;
-    font-weight: bold;
-    border: 3px solid rgb(119, 118, 123);
-}
-
-QPushButton:checked {
-    background-color:  rgb(24, 24, 29);
-    color: rgb(227, 30, 3);
-
-}
-
-</string>
-    </property>
-    <property name="text">
-     <string>SEND</string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="directionLabel">
-    <property name="geometry">
-     <rect>
-      <x>100</x>
-      <y>470</y>
-      <width>161</width>
-      <height>17</height>
-     </rect>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">QLabel{
-	color: rgb(227, 30, 3);
-	font: 1000 18pt &quot;FreeMono&quot;;
+     <string notr="true">QLabel {	
+	font: 700 italic 40pt &quot;Dhurjati&quot;;
+	color: rgb(227, 30, 3);               
+    border-bottom: 2px solid;   /* Create a manual underline */
+	border-color: rgb(227, 30, 3);
+    padding-bottom: -20px;     
+    margin-bottom: 20px;  
 }</string>
     </property>
     <property name="text">
-     <string>ARM FORWARD</string>
+     <string>ANVESHAK ROVER USER INTERFACE</string>
     </property>
    </widget>
   </widget>
@@ -1405,12 +1098,6 @@ QPushButton:checked {
    <class>QWebEngineView</class>
    <extends>QWidget</extends>
    <header location="global">QtWebEngineWidgets/QWebEngineView</header>
-  </customwidget>
-  <customwidget>
-   <class>RoverWheelWidget</class>
-   <extends>QWidget</extends>
-   <header>components.RoverWheelWidget</header>
-   <container>1</container>
   </customwidget>
   <customwidget>
    <class>NetMapWidget</class>

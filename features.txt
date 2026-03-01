@@ -1,0 +1,10 @@
+The features that have to be added are:
+[] Arm moving widget -> Since we have encoders now (possibly planar and top view)
+[] Mission One Block
+[] Mission Two Block
+[] Mission Three Block
+
+The features that are to be retained are:
+[] Rover Info
+[] Network Connectivity
+[] Satellite Image and GUI autologging

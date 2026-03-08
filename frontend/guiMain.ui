@@ -781,42 +781,6 @@ QGroupBox::title {
      <string>Rover Info</string>
     </property>
     <layout class="QGridLayout" name="gridLayout_3">
-     <item row="0" column="0">
-      <widget class="QLabel" name="ModeNameLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>Mode</string>
-       </property>
-      </widget>
-     </item>
-     <item row="3" column="1">
-      <widget class="QLabel" name="GPSValuesLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 14pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>-</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="1">
-      <widget class="QLabel" name="VelocityValueLabel">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>0.0</string>
-       </property>
-      </widget>
-     </item>
      <item row="2" column="1">
       <widget class="QLabel" name="OmegaValueLabel">
        <property name="styleSheet">
@@ -829,7 +793,7 @@ qproperty-alignment: AlignCenter;</string>
        </property>
       </widget>
      </item>
-     <item row="4" column="1">
+     <item row="5" column="1">
       <widget class="QLabel" name="GPSValuesLabel_2">
        <property name="styleSheet">
         <string notr="true">color: rgb(119, 118, 123);
@@ -842,18 +806,6 @@ qproperty-alignment: AlignCenter;</string>
       </widget>
      </item>
      <item row="4" column="0">
-      <widget class="QLabel" name="GPSNameLabel_2">
-       <property name="styleSheet">
-        <string notr="true">color: rgb(119, 118, 123);
-font: 1000 18pt &quot;FreeMono&quot;;
-qproperty-alignment: AlignCenter;</string>
-       </property>
-       <property name="text">
-        <string>Longitude</string>
-       </property>
-      </widget>
-     </item>
-     <item row="3" column="0">
       <widget class="QLabel" name="GPSNameLabel">
        <property name="styleSheet">
         <string notr="true">color: rgb(119, 118, 123);
@@ -862,6 +814,18 @@ qproperty-alignment: AlignCenter;</string>
        </property>
        <property name="text">
         <string>Latitude</string>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="1">
+      <widget class="QLabel" name="GPSValuesLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 14pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>-</string>
        </property>
       </widget>
      </item>
@@ -889,6 +853,42 @@ qproperty-alignment: AlignCenter;</string>
        </property>
       </widget>
      </item>
+     <item row="1" column="1">
+      <widget class="QLabel" name="VelocityValueLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>0.0</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0">
+      <widget class="QLabel" name="ModeNameLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>Mode</string>
+       </property>
+      </widget>
+     </item>
+     <item row="5" column="0">
+      <widget class="QLabel" name="GPSNameLabel_2">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>Longitude</string>
+       </property>
+      </widget>
+     </item>
      <item row="2" column="0">
       <widget class="QLabel" name="OmegaNameLabel">
        <property name="styleSheet">
@@ -898,6 +898,30 @@ qproperty-alignment: AlignCenter;</string>
        </property>
        <property name="text">
         <string>Omega</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="OdomNameLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 1000 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>Odom</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QLabel" name="OdomValueLabel">
+       <property name="styleSheet">
+        <string notr="true">color: rgb(119, 118, 123);
+font: 18pt &quot;FreeMono&quot;;
+qproperty-alignment: AlignCenter;</string>
+       </property>
+       <property name="text">
+        <string>0, 0, 0</string>
        </property>
       </widget>
      </item>
@@ -1091,6 +1115,54 @@ QWidget {
      <string>ANVESHAK ROVER USER INTERFACE</string>
     </property>
    </widget>
+   <widget class="QGroupBox" name="roverArmWidget">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>270</y>
+      <width>431</width>
+      <height>341</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QGroupBox {
+    border: 2px solid rgb(227, 30, 3);
+    border-radius: 10px;
+    margin-top: 20px; 
+    font: 600 24pt &quot;Dhurjati&quot;;
+}
+
+QGroupBox::title {
+    color: rgb(227, 30, 3);
+    subcontrol-origin: margin;
+    subcontrol-position: top center;
+    left: 10px;
+    top: 2px;
+    background-color: rgb(24, 24, 27); 
+    padding-left: 5px;
+    padding-right: 5px;
+}</string>
+    </property>
+    <property name="title">
+     <string>Rover Arm</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item>
+      <widget class="RoverArmWidget" name="roverArmViewWidget" native="true">
+       <widget class="AngleViewWidget" name="angleViewWidget" native="true">
+        <property name="geometry">
+         <rect>
+          <x>260</x>
+          <y>20</y>
+          <width>120</width>
+          <height>80</height>
+         </rect>
+        </property>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
   </widget>
  </widget>
  <customwidgets>
@@ -1103,6 +1175,18 @@ QWidget {
    <class>NetMapWidget</class>
    <extends>QWidget</extends>
    <header>components.NetMapWidget</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>RoverArmWidget</class>
+   <extends>QWidget</extends>
+   <header>components.RoverArmWidget</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>AngleViewWidget</class>
+   <extends>QWidget</extends>
+   <header>components.AngleViewWidget</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

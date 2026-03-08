@@ -5,10 +5,12 @@ from geometry_msgs.msg import PoseArray
 from std_msgs.msg import Float32, Int8, String, Float64
 from nav_msgs.msg import Odometry
 from rclpy.qos import QoSProfile, ReliabilityPolicy
+
 """ monkey patching numpy here in newer versions np.float is deprecated """
 import numpy as np
-if not hasattr(np, 'float'):
-    np.float = float    
+
+if not hasattr(np, "float"):
+    np.float = float  # type: ignore
 from tf_transformations import euler_from_quaternion
 from frontend.Qwindow import MainWindow
 from std_msgs.msg import Int32MultiArray
@@ -29,6 +31,7 @@ ssh = SSHSession(
     password="nvidia",
 )
 time.sleep(3)
+
 
 class CSVHandler(FileSystemEventHandler):
     def __init__(self, signal, csv_path):
@@ -51,13 +54,13 @@ class ROSQtBridge(Node, QObject):
     colour_signal = Signal(str)
     autolog_signal = Signal(bool)
     brightness_signal = Signal(int, int)  # cam_id, value
-    contrast_signal   = Signal(int, int)
-    zoom_signal       = Signal(int, int)
+    contrast_signal = Signal(int, int)
+    zoom_signal = Signal(int, int)
     send_signal = Signal(bool)
-    '''
+    """
     bridge just pushes the signals from ros to Qt
     no processing, no blocking
-    '''
+    """
 
     gps_updated = Signal(float, float)
     yaw_updated = Signal(float)
@@ -72,7 +75,7 @@ class ROSQtBridge(Node, QObject):
     frequency_updated = Signal(float)
     noise_updated = Signal(float)
     toast_signal = Signal(str, str, int, object)  # message, title, duration, preset
-
+    joint_states_signal = Signal(list)
 
     csv_changed = Signal(str)
 
@@ -80,12 +83,11 @@ class ROSQtBridge(Node, QObject):
         Node.__init__(self, "ros_qt_bridge")
         QObject.__init__(self)
 
-
         self.csv_observer = None
         self.csv_file_path = "waypoints.csv"
 
-        self.latest_gps = None # (lat, lon)
-        self.vel = None  
+        self.latest_gps = None  # (lat, lon)
+        self.vel = None
         self.waypoint_id = 0
         self.last_waypoint_id = None
         self.csv_logger = CSVLogger(self.csv_file_path)
@@ -93,25 +95,34 @@ class ROSQtBridge(Node, QObject):
         self.gps_timestamp = None
         self.vel_timestamp = None
 
-
         self.best_effort = QoSProfile(
-            depth=10,
-            reliability=ReliabilityPolicy.BEST_EFFORT
+            depth=10, reliability=ReliabilityPolicy.BEST_EFFORT
         )
 
-        self.reliable = QoSProfile(
-            depth=10,
-            reliability=ReliabilityPolicy.RELIABLE
-        )
+        self.reliable = QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE)
 
         self.create_subscription(NavSatFix, "/gps_fix", self.gps_callback, 10)
         self.create_subscription(Float64, "/global_north", self.yaw_callback, 10)
-        self.create_subscription(Odometry, "/zed/zed_node/odom", self.odom_callback, self.best_effort)
-        self.create_subscription(Float32MultiArray, "/enc_auto", self.steering_callback, self.reliable)
+        self.create_subscription(
+            Odometry, "/zed/zed_node/odom", self.odom_callback, self.best_effort
+        )
+        self.create_subscription(
+            Float32MultiArray, "/enc_auto", self.steering_callback, self.reliable
+        )
         self.create_subscription(Int8, "/mode", self.mode_callback, self.reliable)
         self.create_subscription(String, "/config", self.config_callback, self.reliable)
-        self.create_subscription(Float32MultiArray, "/vel", self.vel_callback, self.reliable)
-        self.create_subscription(Float32MultiArray, "/mikrotik_info", self.mikrotik_info_callback, 10)
+        self.create_subscription(
+            Float32MultiArray, "/vel", self.vel_callback, self.reliable
+        )
+        self.create_subscription(
+            Float32MultiArray,
+            "/mikrotik_info",
+            self.mikrotik_info_callback,
+            self.reliable,
+        )
+        self.create_subscription(
+            Float32MultiArray, "/enc_arm", self.joint_states_callback, self.reliable
+        )
         self.motor_publisher = self.create_publisher(Int32MultiArray, "/motor_pwm", 10)
 
         self.autolog_timer = self.create_timer(5.0, self.autolog_waypoint)
@@ -121,9 +132,7 @@ class ROSQtBridge(Node, QObject):
         handler = CSVHandler(self.csv_changed, csv_path)
         self.csv_observer = Observer()
         self.csv_observer.schedule(
-            handler,
-            path=csv_path.rsplit("/", 1)[0],
-            recursive=False
+            handler, path=csv_path.rsplit("/", 1)[0], recursive=False
         )
         self.csv_observer.start()
 
@@ -151,7 +160,7 @@ class ROSQtBridge(Node, QObject):
             msg.pose.pose.orientation.x,
             msg.pose.pose.orientation.y,
             msg.pose.pose.orientation.z,
-            msg.pose.pose.orientation.w
+            msg.pose.pose.orientation.w,
         ]
         _, _, yaw = euler_from_quaternion(q)
         x = msg.pose.pose.position.x
@@ -180,26 +189,37 @@ class ROSQtBridge(Node, QObject):
 
     def send_handler(self, sent: bool):
         if sent:
-            #on done and on error functions should be init first before scp async 
+            # on done and on error functions should be init first before scp async
             def on_done(msg):
-                self.toast_signal.emit("Waypoints sent successfully!", "SCP Complete", 3000, ToastPreset.SUCCESS_DARK)
+                self.toast_signal.emit(
+                    "Waypoints sent successfully!",
+                    "SCP Complete",
+                    3000,
+                    ToastPreset.SUCCESS_DARK,
+                )
 
             def on_error(err):
-                self.toast_signal.emit(f"Failed to send waypoints:\n{err}", "SCP Failed", 3000, ToastPreset.ERROR_DARK)
+                self.toast_signal.emit(
+                    f"Failed to send waypoints:\n{err}",
+                    "SCP Failed",
+                    3000,
+                    ToastPreset.ERROR_DARK,
+                )
 
             scp_async(
                 src="push_into_ananth.csv",
                 dst="orin@10.42.0.253:/home/orin/",
                 on_done=on_done,
-                on_error=on_error
+                on_error=on_error,
             )
 
     def colour_override_handler(self, colour_name):
         def worker():
             cmd = (
-            "source /opt/ros/humble/setup.bash && "
-            f"ros2 param set /yolo_publisher colour_override {colour_name}" )
-            
+                "source /opt/ros/humble/setup.bash && "
+                f"ros2 param set /yolo_publisher colour_override {colour_name}"
+            )
+
             try:
                 result = subprocess.run(
                     cmd,
@@ -207,7 +227,7 @@ class ROSQtBridge(Node, QObject):
                     executable="/bin/bash",
                     capture_output=True,
                     text=True,
-                    timeout=3.0
+                    timeout=3.0,
                 )
 
                 if result.returncode == 0:
@@ -215,14 +235,11 @@ class ROSQtBridge(Node, QObject):
                         f"Colour set to {colour_name}",
                         "YOLO Node Param Updated",
                         2000,
-                        ToastPreset.SUCCESS_DARK
+                        ToastPreset.SUCCESS_DARK,
                     )
                 else:
                     self.toast_signal.emit(
-                        result.stderr,
-                        "YOLO Node Error",
-                        3000,
-                        ToastPreset.ERROR_DARK
+                        result.stderr, "YOLO Node Error", 3000, ToastPreset.ERROR_DARK
                     )
 
             except subprocess.TimeoutExpired:
@@ -230,15 +247,12 @@ class ROSQtBridge(Node, QObject):
                     "ROS command timed out.\nRestart ros2 daemon.",
                     "ROS Hung",
                     4000,
-                    ToastPreset.ERROR_DARK
+                    ToastPreset.ERROR_DARK,
                 )
 
             except Exception as e:
                 self.toast_signal.emit(
-                    str(e),
-                    "Unexpected Error",
-                    4000,
-                    ToastPreset.ERROR_DARK
+                    str(e), "Unexpected Error", 4000, ToastPreset.ERROR_DARK
                 )
 
         threading.Thread(target=worker, daemon=True).start()
@@ -290,8 +304,8 @@ class ROSQtBridge(Node, QObject):
                 "GPS messages not received.\nCheck GPS node / connection.",
                 "GPS Error",
                 5000,
-                ToastPreset.ERROR_DARK
-                )
+                ToastPreset.ERROR_DARK,
+            )
 
         if not self.autolog_flag:
             print("STOPPED LOGGING, too much cock you are showing ah")
@@ -299,20 +313,19 @@ class ROSQtBridge(Node, QObject):
         else:
             print("autologgin on")
 
-        
         if self.latest_gps is None:
             return
-        
+
         lat, lon = self.latest_gps
 
-        new_id = self.csv_logger.add_marker(
-            lat=lat,
-            lon=lon,
-            label="waypoint" 
-        )
+        new_id = self.csv_logger.add_marker(lat=lat, lon=lon, label="waypoint")
 
         if self.last_auto_wp_id is not None:
             self.csv_logger.add_connection(self.last_auto_wp_id, new_id)
 
         self.last_auto_wp_id = new_id
 
+    def joint_states_callback(self, msg: Float32MultiArray):
+        if msg is not None:
+            angles_list = msg.data
+            self.joint_states_signal.emit(angles_list)

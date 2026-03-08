@@ -18,9 +18,11 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
 from PySide6.QtWebEngineWidgets import QWebEngineView
 from PySide6.QtWidgets import (QApplication, QGridLayout, QGroupBox, QLabel,
     QMainWindow, QPushButton, QSizePolicy, QSlider,
-    QStatusBar, QWidget)
+    QStatusBar, QVBoxLayout, QWidget)
 
+from components.AngleViewWidget import AngleViewWidget
 from components.NetMapWidget import NetMapWidget
+from components.RoverArmWidget import RoverArmWidget
 
 class Ui_guiMainWindow(object):
     def setupUi(self, guiMainWindow):
@@ -456,30 +458,6 @@ class Ui_guiMainWindow(object):
 "}")
         self.gridLayout_3 = QGridLayout(self.CurrentRoverStatus)
         self.gridLayout_3.setObjectName(u"gridLayout_3")
-        self.ModeNameLabel = QLabel(self.CurrentRoverStatus)
-        self.ModeNameLabel.setObjectName(u"ModeNameLabel")
-        self.ModeNameLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
-"font: 1000 18pt \"FreeMono\";\n"
-"qproperty-alignment: AlignCenter;")
-
-        self.gridLayout_3.addWidget(self.ModeNameLabel, 0, 0, 1, 1)
-
-        self.GPSValuesLabel = QLabel(self.CurrentRoverStatus)
-        self.GPSValuesLabel.setObjectName(u"GPSValuesLabel")
-        self.GPSValuesLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
-"font: 14pt \"FreeMono\";\n"
-"qproperty-alignment: AlignCenter;")
-
-        self.gridLayout_3.addWidget(self.GPSValuesLabel, 3, 1, 1, 1)
-
-        self.VelocityValueLabel = QLabel(self.CurrentRoverStatus)
-        self.VelocityValueLabel.setObjectName(u"VelocityValueLabel")
-        self.VelocityValueLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
-"font: 18pt \"FreeMono\";\n"
-"qproperty-alignment: AlignCenter;")
-
-        self.gridLayout_3.addWidget(self.VelocityValueLabel, 1, 1, 1, 1)
-
         self.OmegaValueLabel = QLabel(self.CurrentRoverStatus)
         self.OmegaValueLabel.setObjectName(u"OmegaValueLabel")
         self.OmegaValueLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
@@ -494,15 +472,7 @@ class Ui_guiMainWindow(object):
 "font: 14pt \"FreeMono\";\n"
 "qproperty-alignment: AlignCenter;")
 
-        self.gridLayout_3.addWidget(self.GPSValuesLabel_2, 4, 1, 1, 1)
-
-        self.GPSNameLabel_2 = QLabel(self.CurrentRoverStatus)
-        self.GPSNameLabel_2.setObjectName(u"GPSNameLabel_2")
-        self.GPSNameLabel_2.setStyleSheet(u"color: rgb(119, 118, 123);\n"
-"font: 1000 18pt \"FreeMono\";\n"
-"qproperty-alignment: AlignCenter;")
-
-        self.gridLayout_3.addWidget(self.GPSNameLabel_2, 4, 0, 1, 1)
+        self.gridLayout_3.addWidget(self.GPSValuesLabel_2, 5, 1, 1, 1)
 
         self.GPSNameLabel = QLabel(self.CurrentRoverStatus)
         self.GPSNameLabel.setObjectName(u"GPSNameLabel")
@@ -510,7 +480,15 @@ class Ui_guiMainWindow(object):
 "font: 1000 18pt \"FreeMono\";\n"
 "qproperty-alignment: AlignCenter;")
 
-        self.gridLayout_3.addWidget(self.GPSNameLabel, 3, 0, 1, 1)
+        self.gridLayout_3.addWidget(self.GPSNameLabel, 4, 0, 1, 1)
+
+        self.GPSValuesLabel = QLabel(self.CurrentRoverStatus)
+        self.GPSValuesLabel.setObjectName(u"GPSValuesLabel")
+        self.GPSValuesLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
+"font: 14pt \"FreeMono\";\n"
+"qproperty-alignment: AlignCenter;")
+
+        self.gridLayout_3.addWidget(self.GPSValuesLabel, 4, 1, 1, 1)
 
         self.ModeValueLabel = QLabel(self.CurrentRoverStatus)
         self.ModeValueLabel.setObjectName(u"ModeValueLabel")
@@ -528,6 +506,30 @@ class Ui_guiMainWindow(object):
 
         self.gridLayout_3.addWidget(self.VelocityNameLabel, 1, 0, 1, 1)
 
+        self.VelocityValueLabel = QLabel(self.CurrentRoverStatus)
+        self.VelocityValueLabel.setObjectName(u"VelocityValueLabel")
+        self.VelocityValueLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
+"font: 18pt \"FreeMono\";\n"
+"qproperty-alignment: AlignCenter;")
+
+        self.gridLayout_3.addWidget(self.VelocityValueLabel, 1, 1, 1, 1)
+
+        self.ModeNameLabel = QLabel(self.CurrentRoverStatus)
+        self.ModeNameLabel.setObjectName(u"ModeNameLabel")
+        self.ModeNameLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
+"font: 1000 18pt \"FreeMono\";\n"
+"qproperty-alignment: AlignCenter;")
+
+        self.gridLayout_3.addWidget(self.ModeNameLabel, 0, 0, 1, 1)
+
+        self.GPSNameLabel_2 = QLabel(self.CurrentRoverStatus)
+        self.GPSNameLabel_2.setObjectName(u"GPSNameLabel_2")
+        self.GPSNameLabel_2.setStyleSheet(u"color: rgb(119, 118, 123);\n"
+"font: 1000 18pt \"FreeMono\";\n"
+"qproperty-alignment: AlignCenter;")
+
+        self.gridLayout_3.addWidget(self.GPSNameLabel_2, 5, 0, 1, 1)
+
         self.OmegaNameLabel = QLabel(self.CurrentRoverStatus)
         self.OmegaNameLabel.setObjectName(u"OmegaNameLabel")
         self.OmegaNameLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
@@ -535,6 +537,22 @@ class Ui_guiMainWindow(object):
 "qproperty-alignment: AlignCenter;")
 
         self.gridLayout_3.addWidget(self.OmegaNameLabel, 2, 0, 1, 1)
+
+        self.OdomNameLabel = QLabel(self.CurrentRoverStatus)
+        self.OdomNameLabel.setObjectName(u"OdomNameLabel")
+        self.OdomNameLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
+"font: 1000 18pt \"FreeMono\";\n"
+"qproperty-alignment: AlignCenter;")
+
+        self.gridLayout_3.addWidget(self.OdomNameLabel, 3, 0, 1, 1)
+
+        self.OdomValueLabel = QLabel(self.CurrentRoverStatus)
+        self.OdomValueLabel.setObjectName(u"OdomValueLabel")
+        self.OdomValueLabel.setStyleSheet(u"color: rgb(119, 118, 123);\n"
+"font: 18pt \"FreeMono\";\n"
+"qproperty-alignment: AlignCenter;")
+
+        self.gridLayout_3.addWidget(self.OdomValueLabel, 3, 1, 1, 1)
 
         self.KillSwitchButton = QPushButton(self.centralwidget)
         self.KillSwitchButton.setObjectName(u"KillSwitchButton")
@@ -651,6 +669,36 @@ class Ui_guiMainWindow(object):
 "    padding-bottom: -20px;     \n"
 "    margin-bottom: 20px;  \n"
 "}")
+        self.roverArmWidget = QGroupBox(self.centralwidget)
+        self.roverArmWidget.setObjectName(u"roverArmWidget")
+        self.roverArmWidget.setGeometry(QRect(530, 270, 431, 341))
+        self.roverArmWidget.setStyleSheet(u"QGroupBox {\n"
+"    border: 2px solid rgb(227, 30, 3);\n"
+"    border-radius: 10px;\n"
+"    margin-top: 20px; \n"
+"    font: 600 24pt \"Dhurjati\";\n"
+"}\n"
+"\n"
+"QGroupBox::title {\n"
+"    color: rgb(227, 30, 3);\n"
+"    subcontrol-origin: margin;\n"
+"    subcontrol-position: top center;\n"
+"    left: 10px;\n"
+"    top: 2px;\n"
+"    background-color: rgb(24, 24, 27); \n"
+"    padding-left: 5px;\n"
+"    padding-right: 5px;\n"
+"}")
+        self.verticalLayout = QVBoxLayout(self.roverArmWidget)
+        self.verticalLayout.setObjectName(u"verticalLayout")
+        self.roverArmViewWidget = RoverArmWidget(self.roverArmWidget)
+        self.roverArmViewWidget.setObjectName(u"roverArmViewWidget")
+        self.angleViewWidget = AngleViewWidget(self.roverArmViewWidget)
+        self.angleViewWidget.setObjectName(u"angleViewWidget")
+        self.angleViewWidget.setGeometry(QRect(260, 20, 120, 80))
+
+        self.verticalLayout.addWidget(self.roverArmViewWidget)
+
         guiMainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(guiMainWindow)
@@ -678,19 +726,22 @@ class Ui_guiMainWindow(object):
         self.brightnessLabel2.setText(QCoreApplication.translate("guiMainWindow", u"Brightness", None))
         self.cameraTitleLabel4.setText(QCoreApplication.translate("guiMainWindow", u"Camera 4", None))
         self.CurrentRoverStatus.setTitle(QCoreApplication.translate("guiMainWindow", u"Rover Info", None))
-        self.ModeNameLabel.setText(QCoreApplication.translate("guiMainWindow", u"Mode", None))
-        self.GPSValuesLabel.setText(QCoreApplication.translate("guiMainWindow", u"-", None))
-        self.VelocityValueLabel.setText(QCoreApplication.translate("guiMainWindow", u"0.0", None))
         self.OmegaValueLabel.setText(QCoreApplication.translate("guiMainWindow", u"0.0", None))
         self.GPSValuesLabel_2.setText(QCoreApplication.translate("guiMainWindow", u"-", None))
-        self.GPSNameLabel_2.setText(QCoreApplication.translate("guiMainWindow", u"Longitude", None))
         self.GPSNameLabel.setText(QCoreApplication.translate("guiMainWindow", u"Latitude", None))
+        self.GPSValuesLabel.setText(QCoreApplication.translate("guiMainWindow", u"-", None))
         self.ModeValueLabel.setText(QCoreApplication.translate("guiMainWindow", u"0", None))
         self.VelocityNameLabel.setText(QCoreApplication.translate("guiMainWindow", u"Velocity", None))
+        self.VelocityValueLabel.setText(QCoreApplication.translate("guiMainWindow", u"0.0", None))
+        self.ModeNameLabel.setText(QCoreApplication.translate("guiMainWindow", u"Mode", None))
+        self.GPSNameLabel_2.setText(QCoreApplication.translate("guiMainWindow", u"Longitude", None))
         self.OmegaNameLabel.setText(QCoreApplication.translate("guiMainWindow", u"Omega", None))
+        self.OdomNameLabel.setText(QCoreApplication.translate("guiMainWindow", u"Odom", None))
+        self.OdomValueLabel.setText(QCoreApplication.translate("guiMainWindow", u"0, 0, 0", None))
         self.KillSwitchButton.setText(QCoreApplication.translate("guiMainWindow", u"Kill Switch", None))
         self.autologButton.setText(QCoreApplication.translate("guiMainWindow", u"AUTOLOG", None))
         self.sendButton.setText(QCoreApplication.translate("guiMainWindow", u"SEND", None))
         self.titleLabel.setText(QCoreApplication.translate("guiMainWindow", u"ANVESHAK ROVER USER INTERFACE", None))
+        self.roverArmWidget.setTitle(QCoreApplication.translate("guiMainWindow", u"Rover Arm", None))
     # retranslateUi
 

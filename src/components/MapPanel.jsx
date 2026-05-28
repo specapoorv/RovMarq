@@ -87,7 +87,7 @@ export function MapPanel() {
   const handleDisableFollow = () => setFollowing(false);
 
   return (
-    <div style={{ height: '250px', width: '500px', position: 'relative' }} className='border-2 border-red-600 rounded-lg overflow-hidden'>
+    <div style={{ height: '100%', width: '100%', position: 'relative' }} className='border-2 border-red-600 rounded-lg overflow-hidden'>
       <MapContainer
         center={[12.992149, 80.232579]}
         zoom={16}

@@ -18,7 +18,7 @@ export function NetworkStatus() {
 
   const dotColor = (online) => {
     if (online === null) return 'bg-gray-500';   // still pinging
-    return online ? 'bg-green-500' : 'bg-red-500';
+    return 'bg-green-500';
   };
 
   return (

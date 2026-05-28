@@ -6,8 +6,8 @@ const CameraFeed = ({ width = "800px", height = "450px", feed_name = "Feed" }) =
     // We use style for the dimensions to ensure exact pixel control 
     // while keeping Tailwind for the borders and background
     <div 
-      className="border-2 border-red-600 bg-black relative overflow-hidden group"
-      style={{ width: width, height: height, borderRadius: 10}}
+      className="border-2 border-red-600 bg-black relative overflow-hidden group w-full h-full"
+      style={{ borderRadius: 10 }}
     >
       {/* HUD Overlay */}
       <div className="absolute top-2 left-2 z-10">

@@ -1,22 +1,121 @@
-# Anveshak Rover User Interface
-I still don't fully understand all this but lite
+# Anveshak User Remote Access
+React JS + FastAPI based Robotics Dashboard for visualizing and commanding the various components and mechanisms of the Rover Jade, 10th rover of Team Anveshak, IIT Madras.
 
-# Architecture 
-## src
-### components
-This folder contains the independent React components used in the ARUI
-// List down the components here
+# Frontend 
+The frontend folder is a typical React JS + Vite workflow for making the components and widgets of AURA. These all follow the same Neon Red + Black theme, using Tailwind CSS for convenient and responsive styling, preventing having to maintain complex CSS style sheets and difficult-to-maintain themes and schemes among all the contributors.
 
-### layout
-Just here for the vibes
+# Backend
+## Core Pillars
+### Single Source of Truth (SSOT)
+In a distributed robotic system, state configuration data can easily fall out of sync. This architecture enforces a boundary: **Local RAM is the absolute source of truth but local RAM is only modified when the physical hardware confirms a change.**
 
-### ros
-rosClient.js: This file connects to rosbridge, rosbridge is the thing that translates ROS2 info streams to JSON for React
+```text
+ ┌─────────────────┐        1. Command        ┌─────────────────┐
+ │   Web Server    │ ───────────────────────▶ │  Rover Hardware │
+ └─────────────────┘                          └────────┬────────┘
+          ▲                                            │
+          │ 3. True State Update                       │ 2. Direct Feedback
+ ┌────────┴────────┐                                   │
+ │ Shared RAM SSOT │ ◀─────────────────────────────────┘
+ └─────────────────┘
+```
 
-topics.js: Whichever ROS2 topics you want to use in the GUI, just add them in this, so that just by importing TOPICS, you can use whatever topics in whichever file.
+### Unidirectional Data Flow
+Data travels in a strict, non-reversible circle.
+*   **The Downward Pathway (Commands):** Web routes issue a command toward the hardware via a thread-safe queue and instantly return a `202 Accepted` response. They never touch the state directly.
+*   **The Upward Pathway (Telemetry):** The hardware executes the command and publishes reality upward. The backend captures this stream and updates the central RAM state.
 
-#### hooks
-Still havent figured this thing out.
+---
+
+## System Design Topology
+
+The entire operational runtime runs inside a single process, structured into three highly isolated execution environments (threads):
+
+```text
+ ┌────────────────────────────────────────────────────────────────────────────────────────┐
+ │                              FASTAPI BACKEND PROCESS                                   │
+ │                                                                                        │
+ │  ┌──────────────────────────────────────────────────────────────────────────────────┐  │
+ │  │                         SHARED MEMORY ZONE (RAM STORE)                           │  │
+ │  │  • Read-Only for Web traffic  • Exclusive Write authority for Telemetry thread   │  │
+ │  └──────────────────────────────▲────────────────────▲──────────────────────────────┘  │
+ │                                 │                    │                                 │
+ │     ┌───────────────────────────┴────┐        ┌──────┴──────────────────────────┐      │
+ │     │ THREAD 1: Async Event Loop     │        │ THREAD 3: ROS2 Telemetry Thread │      │
+ │     ├────────────────────────────────┤        ├─────────────────────────────────┤      │
+ │     │ • FastAPI Server (ASGI Engine) │        │ • Inbound Telemetry Worker      │      │
+ │     │ • InfluxDB Time-Series Client  │        │ • Exclusive Mutex Write Access  │      │
+ │     └───────────────┬────────────────┘        └────────────────▲────────────────┘      │
+ │                     │                                          │                       │
+ │                     │ (Thread-Safe Queue)                      │                       │
+ │                     ▼                                          │                       │
+ │     ┌────────────────────────────────┐                         │ (DDS Network Inbound) │
+ │     │ THREAD 2: ROS2 Command Thread  │                         │                       │
+ │     ├────────────────────────────────┤                         │                       │
+ │     │ • Outbound Command Dispatcher  │                         │                       │
+ │     └───────────────┬────────────────┘                         │                       │
+ └─────────────────────┼──────────────────────────────────────────┼───────────────────────┘
+                       │                                          │
+                       │ (DDS Network Outbound)                   │
+                       ▼                                          │
+ ┌────────────────────────────────────────────────────────────────┴───────────────────────┐
+ │                                   ROVER HARDWARE                                       │
+ └────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Directory Structure & File Explanation
+
+### `app/core/`
+*   **`state.py`**: The heart of the system. Contains the global `RoverState` dictionary, the `state_lock` (Mutex), and Pydantic schemas for data validation.
+*   **`config.py`**: Centralized configuration management using Pydantic Settings. Handles ROS2 node names and InfluxDB credentials/endpoints.
+
+### `app/ros2/`
+*   **`command_worker.py` (Thread 2)**: An **Actor Pattern** worker. It waits for commands in a thread-safe queue, converts them to ROS2 messages, and publishes them. It has no access to the application state.
+*   **`telemetry_worker.py` (Thread 3)**: The **Single Writer**. It subscribes to ROS2 topics (Odom, Battery, etc.) and is the only component authorized to acquire the `state_lock` to update the global RAM store.
+
+### `app/api/`
+*   **`deps.py`**: Provides FastAPI dependency injections for the shared state, command queue, and process executors.
+*   **`v1/hardware.py`**: Endpoints for outbound control. Dropping a request here puts it in the Thread 2 queue.
+*   **`v1/telemetry.py`**: Provides a high-speed GET endpoint and a 10Hz WebSocket stream for real-time UI updates.
+*   **`v1/compute.py`**: Entry point for heavy compute
+
+### `app/database/`
+*   **`influx_client.py`**: An asynchronous background task running in Thread 1. Every second, it snaps a read-only copy of the state and batches it to InfluxDB for long-term analytics.
+
+### `app/compute/`
+*   **`local_engine.py`**: Contains the `execute_heavy_coordinate_transform` placeholder. These functions are designed to be run in a separate OS process to bypass the Python GIL.
+
+### `app/main.py`
+*   Orchestrates the **Lifespan** of the application. On startup, it initializes the ROS2 context, spawns the two background threads, and starts the async InfluxDB task.
+
+---
+
+## Compute Offloading
+the design implements an **Isolate-and-Delegate** approach using a `ProcessPoolExecutor`. Heavy math is shovelled across an OS boundary to a distinct CPU core, keeping the main telemetry loops 100% fluid.
+
+---
+
+## 5. Getting Started
+
+### Installation
+```bash
+pip install -r requirements.txt
+```
+
+### Environment Setup optional for now
+Create a `.env` file or export the following:
+*   `INFLUXDB_URL`
+*   `INFLUXDB_TOKEN`
+*   `INFLUXDB_ORG`
+*   `INFLUXDB_BUCKET`
+
+### Running
+```bash
+uvicorn app.main:app --port 3001 --reloads
+```
+
 
 # Features to be added
 * __Orin health__: Frontend has been added, only information has to be extracted from jtop.
@@ -27,7 +126,6 @@ Still havent figured this thing out.
 * __Vision Info__: Information about Aruco Markers (ID and Pose), Object detection (Name and Pose) and also Minimum distance of any obstacle from the rover.
 
 # Installation and Development
-
 ## Prerequisites
 Make sure you have the following installed:
 - [Node.js](https://nodejs.org/) (v18 or above)
@@ -35,38 +133,29 @@ Make sure you have the following installed:
 
 > __Note__: Make your own branch, DO NOT PUSH DIRECTLY TO react-devel branch. Start pull requests instead.
 
+To get the python dependencies, install them using pip from our `requirements.txt`, if not already present.
+```bash
+pip install -r requirements.txt
+```
+## Environment Setup optional for now
+Create a `.env` file or export the following:
+*   `INFLUXDB_URL`
+*   `INFLUXDB_TOKEN`
+*   `INFLUXDB_ORG`
+*   `INFLUXDB_BUCKET`
+
+
 ## Setup
 Clone the repo and install dependencies:
 ```bash
-git clone <repo-url>
-cd <repo-folder>
+git clone <repo-url> AURA
+cd ~/AURA/frontend
 npm install
 ```
 
 ## Running the GUI
+Run using:
 ```bash
-npm run dev
+uvicorn app.main:app --port 3001 --reloads
 ```
-This starts the Vite dev server, usually at `http://localhost:5173`. Open that in your browser. `Ctrl+Click` will open it in a new browser tab.
 
-## Connecting to ROS2
-Before opening the GUI, make sure rosbridge is running on the rover/laptop:
-```bash
-ros2 launch rosbridge_server rosbridge_websocket_launch.xml
-```
-This starts the websocket server at `ws://localhost:9090` by default, which is what `rosClient.js` connects to.
-
-Once this is launched, you can see the ros2 topics being visualized in real time in the GUI.
-
-# React + Vite
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

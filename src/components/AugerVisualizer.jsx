@@ -1,112 +1,92 @@
+import { useEffect, useRef, useState } from 'react';
 import { useDrill } from '../ros/hooks/useDrill';
+import { useTopic } from '../ros/hooks/useTopic';
+import { TOPICS } from '../ros/topics';
 
 export function AugerVisualizer() {
 
   const drill = useDrill();
+  const pwm = (drill.data?.direction ?? 0) * (drill.data?.magnitude ?? 0);
 
-  const direction = drill.data?.direction ?? 0;
-  const magnitude = drill.data?.magnitude ?? 0;
+  const stepper = useTopic(TOPICS.STEPPER, "std_msgs/msg/Float32");
+  const stepperValue = stepper.msg?.data ?? 0;
 
-  const spinning = magnitude > 0;
+  const [depth, setDepth] = useState(0);
+  const lastTimeRef = useRef(Date.now());
 
-  const duration =
-    magnitude > 0
-      ? `${Math.max(0.2, 1.5 - magnitude / 255)}s`
-      : '0s';
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = Date.now();
+      const dt = (now - lastTimeRef.current) / 1000;
+      lastTimeRef.current = now;
+      const velocity = (pwm * stepperValue) / 510;
+      setDepth((prevDepth) => {
+        let newDepth = prevDepth + velocity * dt;
+        newDepth = Math.max(0, Math.min(35, newDepth));
+        return newDepth;
+      });
+    }, 50);
+    return () => clearInterval(interval);
+  }, [pwm, stepperValue]);
+
+  /*
+    0 cm  -> top    (y = 30)
+    35 cm -> bottom (y = 270)
+  */
+  const arrowY = 30 + (depth / 35) * 240;
+
+  const marks = [0, 5, 10, 15, 20, 25, 30, 35];
 
   return (
-
-    <div className="bg-black border-2 border-red-600 rounded-xl p-3 font-mono w-fit">
-
-      <h2 className="text-red-600 text-2xl border-b border-red-600 mb-2">
+    <div className="bg-black/40 backdrop-blur-sm border-2 border-red-600 rounded-xl p-3 font-mono h-full w-full flex flex-col">
+      <h2 className="text-red-600 font-semibold text-left mb-1 text-2xl border-b">
         Auger Visualizer
       </h2>
-
-      <svg
-        width="220"
-        height="320"
-        className="bg-zinc-900 rounded-lg"
-        style={{
-          perspective: '800px'
-        }}
-      >
-
-        {/* Motor Housing */}
-        <rect
-          x="70"
-          y="15"
-          width="80"
-          height="45"
-          rx="6"
-          fill="#374151"
-        />
-
-        {/* Top Shaft */}
-        <rect
-          x="106"
-          y="60"
-          width="8"
-          height="35"
-          rx="3"
-          fill="#9ca3af"
-        />
-
-        {/* Main Shaft */}
-        <rect
-          x="104"
-          y="95"
-          width="12"
-          height="170"
-          rx="6"
-          fill="#d1d5db"
-        />
-
-        {/* Rotating Auger Flights */}
-        <g
-          style={{
-
-            animation: spinning
-              ? `augerSpin ${duration} linear infinite`
-              : 'none',
-            transformOrigin: '50px 180px',
-            transformBox: 'fill-box',
-            animationDirection:
-              direction === -1
-                ? 'reverse'
-                : 'normal',
-          }}
+      <div className="flex-1 min-h-0">
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 200 300"
+          preserveAspectRatio="xMidYMid meet"
+          className="bg-zinc-900 rounded-lg"
         >
+          {/* Vertical scale line */}
+          <line x1="80" y1="30" x2="80" y2="270" stroke="#ef4444" strokeWidth="4" />
 
-          {[0, 45, 90, 135].map((y) => (
+          {/* Scale markings — labels to the right */}
+          {marks.map((mark) => {
+            const y = 30 + (mark / 35) * 240;
+            return (
+              <g key={mark}>
+                <line x1="70" y1={y} x2="90" y2={y} stroke="#ffffff" strokeWidth="2" />
+                <text x="98" y={y + 4} fill="white" fontSize="12">
+                  {mark} cm
+                </text>
+              </g>
+            );
+          })}
 
-            <ellipse
-              key={y}
-              cx="110"
-              cy={120 + y}
-              rx="48"
-              ry="12"
-              fill="none"
-              stroke="#ef4444"
-              strokeWidth="8"
-            />
-
-          ))}
-
-        </g>
-
-        {/* Drill Tip */}
-        <polygon
-          points="110,285 95,260 125,260"
-          fill="#9ca3af"
-        />
-
-      </svg>
-
-      <div className="mt-2 text-sm text-gray-300">
-        PWM: {direction * magnitude}
+          {/* Arrow pointing RIGHT, starting from left of scale */}
+          {/* Shaft: x=20 to x=65, tip arrowhead at x=75 */}
+          <line
+            x1="20"
+            y1={arrowY}
+            x2="65"
+            y2={arrowY}
+            stroke="#ef4444"
+            strokeWidth="3"
+          />
+          {/* Arrowhead pointing right, tip at x=75 */}
+          <polygon
+            points={`75,${arrowY} 61,${arrowY - 7} 61,${arrowY + 7}`}
+            fill="#ef4444"
+          />
+        </svg>
       </div>
 
+      <div className="mt-2 text-sm text-gray-300">Depth: {depth.toFixed(2)} cm</div>
+      <div className="text-sm text-gray-500">PWM: {pwm}</div>
+      <div className="text-sm text-gray-500">Stepper: {stepperValue}</div>
     </div>
-
   );
 }

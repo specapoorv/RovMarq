@@ -6,7 +6,7 @@ import CameraFeed from "./components/CameraFeed";
 import { VisionInfo } from "./components/VisionInfo";
 import { AstrobioPanel } from "./components/AstrobioPanel";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { NeonAnveshakLogo } from "./components/NeonAnveshakLogo";
 import { MapPanel } from "./components/MapPanel";
 import { ArmVisualizer } from "./components/ArmVisualizer";
@@ -23,16 +23,6 @@ function App() {
   const [activeTab, setActiveTab] = useState('maintenance');
   const [isStarting, setIsStarting] = useState(false);
   const [showUI, setShowUI] = useState(false);
-  const [scale, setScale] = useState(window.innerWidth / BASE_WIDTH);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setScale(Math.min(window.innerWidth / BASE_WIDTH, window.innerHeight / BASE_HEIGHT));
-    };
-    window.addEventListener('resize', handleResize);
-    handleResize();
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const handleStart = () => {
     setIsStarting(true);
@@ -40,137 +30,140 @@ function App() {
   };
 
   return (
-    // Outer shell: full viewport, clips overflow, dark bg
-    <div style={{ width: '100vw', height: '100vh', overflow: 'hidden', background: '#0c0a09' }}>
+    <div className="bg-stone-950 w-screen h-screen overflow-hidden relative p-2">
 
-      {/* Scaled inner canvas fixed at 1920x1080 */}
+      {/* Start Screen */}
+      {!isStarting && (
+        <div
+          onClick={handleStart}
+          className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer z-50 bg-stone-950"
+        >
+          <NeonAnveshakLogo />
+        </div>
+      )}
+
+      {/* Expanding Container */}
       <div
-        style={{
-          width: `${BASE_WIDTH}px`,
-          height: `${BASE_HEIGHT}px`,
-          transform: `scale(${scale})`,
-          transformOrigin: 'top left',
-          position: 'relative',
-        }}
+        className={`relative w-full h-full p-[1.5vh] flex flex-col transition-transform duration-500 ease-out origin-center ${
+          isStarting ? "scale-100" : "scale-0"
+        }`}
       >
 
-        {/* Start Screen */}
-        {!isStarting && (
-          <div
-            onClick={handleStart}
-            className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer z-50 bg-stone-950"
-          >
-            <NeonAnveshakLogo />
-          </div>
-        )}
+        {/* Corner Borders */}
+        <div className="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-red-600 rounded-tl-3xl pointer-events-none z-10"></div>
+        <div className="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-red-600 rounded-tr-3xl pointer-events-none z-10"></div>
+        <div className="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-red-600 rounded-bl-3xl pointer-events-none z-10"></div>
+        <div className="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-red-600 rounded-br-3xl pointer-events-none z-10"></div>
 
-        {/* Expanding Container */}
+        {/* Internal UI */}
         <div
-          className={`relative bg-stone-950 transition-transform duration-500 ease-out origin-center ${
-            isStarting ? "scale-100" : "scale-0"
+          className={`transition-opacity duration-700 ease-in-out h-full w-full flex flex-col ${
+            showUI ? "opacity-100" : "opacity-0"
           }`}
-          style={{ width: `${BASE_WIDTH}px`, height: `${BASE_HEIGHT}px`, padding: '24px' }}
         >
-
-          {/* Corner Borders */}
-          <div className="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-red-600 rounded-tl-3xl pointer-events-none"></div>
-          <div className="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-red-600 rounded-tr-3xl pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-red-600 rounded-bl-3xl pointer-events-none"></div>
-          <div className="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-red-600 rounded-br-3xl pointer-events-none"></div>
-
-          {/* Internal UI */}
-          <div
-            className={`transition-opacity duration-700 ease-in-out h-full w-full flex flex-col ${
-              showUI ? "opacity-100" : "opacity-0"
-            }`}
-          >
+          {/* Fixed-height header area */}
+          <div className="shrink-0">
             <Title />
-
-            {/* Tab Navigation */}
-            <div className="flex gap-4 mt-4 mb-2 font-mono">
+            <OrinHealthPanel />
+            <div className="flex gap-4 mt-[1vh] mb-[0.5vh] font-mono">
               <button
                 onClick={() => setActiveTab('maintenance')}
-                className={`px-4 py-1 border rounded-lg ${activeTab === 'maintenance' ? 'bg-red-600 text-black' : 'text-red-600 border-red-600'}`}
+                className={`px-4 py-1 rounded-xl border ${activeTab === 'maintenance' ? 'bg-red-600 text-white' : 'text-red-600 border-red-600'}`}
               >
                 MAINTENANCE MISSION
               </button>
               <button
                 onClick={() => setActiveTab('navigation')}
-                className={`px-4 py-1 border rounded-lg ${activeTab === 'navigation' ? 'bg-red-600 text-black' : 'text-red-600 border-red-600'}`}
+                className={`px-4 py-1 rounded-xl border ${activeTab === 'navigation' ? 'bg-red-600 text-white' : 'text-red-600 border-red-600'}`}
               >
                 NAVIGATION MISSION
               </button>
               <button
                 onClick={() => setActiveTab('astrobio')}
-                className={`px-4 py-1 border rounded-lg ${activeTab === 'astrobio' ? 'bg-red-600 text-black' : 'text-red-600 border-red-600'}`}
+                className={`px-4 py-1 rounded-xl border ${activeTab === 'astrobio' ? 'bg-red-600 text-white' : 'text-red-600 border-red-600'}`}
               >
-                SCIENCE MISSION
+                ASTROBIO MISSION
               </button>
             </div>
+          </div>
 
-            {/* Tab Content */}
-            <div className="flex-1 min-h-0">
+          {/* Tab Content — fills all remaining height */}
+          <div className="flex-1 min-h-0">
 
-              {/* MAINTENANCE */}
-              {activeTab === 'maintenance' && (
-                <div className="grid h-full gap-2" style={{ gridTemplateColumns: '1fr 1fr' }}>
+            {/* MAINTENANCE TAB */}
+            {activeTab === 'maintenance' && (
+              <div className="w-full h-full grid grid-cols-12 gap-[1vh] overflow-hidden">
 
-                  {/* Left column */}
-                  <div className="flex flex-col gap-2 min-h-0">
-                    <div className="flex-[2] min-h-0"><ArmVisualizer /></div>
-                    <div className="flex-[1] grid grid-cols-3 gap-2 min-h-0">
-                      <NetworkStatus />
-                      <CameraPanel />
-                      <VisionInfo />
-                    </div>
+                {/* LEFT */}
+                <div className="col-span-5 h-full flex flex-col gap-[1vh] min-h-0">
+                  
+                  <div className="flex-3 min-h-0">
+                    <ArmVisualizer />
                   </div>
 
-                  {/* Right column — two feeds stacked
-                  <div className="flex flex-col gap-2 min-h-0">
-                    <div className="flex-1 min-h-0"><CameraFeed feed_name="1" /></div>
-                    <div className="flex-1 min-h-0"><CameraFeed feed_name="2" /></div>
-                  </div> */}
-
-                </div>
-              )}
-
-              {/* NAVIGATION */}
-              {activeTab === 'navigation' && (
-                <div className="grid h-full gap-2" style={{ gridTemplateColumns: '3fr 3fr' }}>
-
-                  {/* Left column */}
-                  <div className="flex flex-col gap-2 min-h-0">
-                    <div className="flex-2"><MapPanel /></div>
-                    <div className="flex-1 grid grid-cols-3 gap-130 min-h-0">
-                      <ArmVisualizer />
-                      <OrinHealthPanel />
-                      {/* <CameraPanel /> */}
-                      <RoverInfo />
-                    </div>
-                  </div>
-
-                  {/* Right column */}  
-                  <div className="flex flex-col gap-2 min-h-0">
-                    {/* <div className="flex-1 min-h-0"><CameraFeed feed_name="1" /></div> */}
-                    <div className="flex-[0.4] min-h-0">
-                      <div className="grid grid-cols-2 gap-2 h-full">
-                        {/* <CameraFeed feed_name="2" /> */}
-                        <NetworkStatus />
-                      </div>
-                    </div>
+                  <div className="flex-2 min-h-0 grid grid-cols-2 gap-[1vh]">
+                    <NetworkStatus />
+                    <CameraPanel />
                   </div>
 
                 </div>
-              )}
 
-              {/* SCIENCE */}
-              {activeTab === 'astrobio' && (
-                <div className="h-full">
+                {/* RIGHT */}
+                <div className="col-span-7 h-full flex flex-col gap-[1vh] min-h-0">
+                  <div className="flex-1 min-h-0">
+                    <CameraFeed width="100%" height="100%" feed_name="1" />
+                  </div>
+                  <div className="flex-1 min-h-0">
+                    <CameraFeed width="100%" height="100%" feed_name="2" />
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+            {/* NAVIGATION TAB */}
+            {activeTab === 'navigation' && (
+              <div className="w-full h-full grid grid-cols-12 grid-rows-2 gap-[1vh] overflow-hidden">
+
+                <div className="col-span-3 min-h-0">
+                  <NetworkStatus />
+                </div>
+                <div className="col-span-3 min-h-0">
+                  <RoverInfo />
+                </div>
+                <div className="col-span-6 row-span-2 min-h-0">
+                  <MapPanel />
+                </div>
+                <div className="col-span-3 min-h-0">
+                  <CameraPanel />
+                </div>
+                <div className="col-span-3 min-h-0">
+                  <VisionInfo />
+                </div>
+
+              </div>
+            )}
+
+            {activeTab === 'astrobio' && (
+              <div className="w-full h-full grid grid-cols-[0.8fr_0.6fr_1.0fr] gap-[1vh] overflow-hidden">
+                {/* LEFT — AugerVisualizer full height */}
+                <div className="h-full min-h-0">
+                  <AugerVisualizer />
+                </div>
+
+                {/* MIDDLE */}
+                <div className="h-full grid grid-cols-1 grid-rows-2 gap-[1vh] min-h-0">
+                  <CameraPanel />
+                  <NetworkStatus />
+                </div>
+
+                {/* RIGHT */}
+                <div className="h-full grid grid-cols-1 grid-rows-2 gap-[1vh] min-h-0">
                   <AstrobioPanel />
+                  <ArmVisualizer />
                 </div>
-              )}
-
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -5,7 +5,7 @@ import 'leaflet/dist/leaflet.css';
 import { useGNSS } from '../ros/hooks/useGNSS';
 import { useOdometry } from '../ros/hooks/useOdometry';
 
-const BOUNDS = [[13.351414, 74.790075], [13.351415, 74.790076]];
+const BOUNDS = [[13.351414, 74.790075], [13.348914, 74.792739]];
 
 function quatToYawDeg({ x, y, z, w }) {
   const yawRad = Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z));
@@ -87,9 +87,12 @@ export function MapPanel() {
   const handleDisableFollow = () => setFollowing(false);
 
   return (
-    <div style={{ height: '100%', width: '100%', position: 'relative' }} className='border-2 border-red-600 rounded-lg overflow-hidden'>
+    <div
+      className="border-2 border-red-600 rounded-lg overflow-hidden h-full min-h-0 w-full"
+      style={{ position: 'relative' }}
+    >
       <MapContainer
-        center={[12.992149, 80.232579]}
+        center={[13.349584, 74.791522]}
         zoom={16}
         minZoom={2}
         maxZoom={24}

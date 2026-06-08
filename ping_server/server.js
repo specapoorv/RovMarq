@@ -8,9 +8,9 @@ app.use(cors({ origin: 'http://localhost:5173' }));
 const DEVICES = [
   { name: "Rover Mikrotik", ip: "10.42.0.99" },
   { name: "Base Mikrotik", ip: "10.42.0.100" },
-  { name: "Jetson Orin", ip: "10.42.0.253" },
-  { name: "Imou Camera", ip: "10.42.0.69" },
-  { name: "Xavier", ip: "10.42.0.51" },
+  { name: "Jetson Orin", ip: "10.42.0.67" },
+  // { name: "Imou Camera", ip: "10.42.0.69" },
+  // { name: "Xavier", ip: "10.42.0.51" },
 ];
 
 function ping(ip) {

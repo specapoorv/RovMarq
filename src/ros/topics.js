@@ -3,8 +3,8 @@ export const TOPICS = {
   MOTION:      '/motion',
   ODOM:        '/zed/zed_node/odom',
   CONFIG:      '/config',
-  ARM:         '/enc_arm',
-  GNSS:        '/mobile_sensor/gps',
+  ARM:         '/enc_angles',
+  GNSS:        '/gnss',
   ARM_STATE:   '/arm_state',
   INPUT_SPACE: '/input_space',
   ARM_PWM:     '/arm_target_angles',
@@ -17,4 +17,5 @@ export const TOPICS = {
   LID2:        '/science/servo/lid2/cmd',
   LID3:        '/science/servo/lid3/cmd',
   STEPPER:     '/science/stepper/cmd',
+  WEIGHTS:     '/science/weights'
 }

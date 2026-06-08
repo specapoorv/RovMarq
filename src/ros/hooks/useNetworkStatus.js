@@ -4,8 +4,8 @@ const DEVICES = [
   { name: "Rover Mikrotik", ip: "10.42.0.99" },
   { name: "Base Mikrotik", ip: "10.42.0.100" },
   { name: "Jetson Orin", ip: "10.42.0.67" },
-  { name: "Imou Camera", ip: "10.42.0.69" },
-  { name: "Xavier", ip: "10.42.0.51" },
+  // { name: "Imou Camera", ip: "10.42.0.69" },
+  // { name: "Xavier", ip: "10.42.0.51" },
 ];
 
 export function useNetworkStatus() {

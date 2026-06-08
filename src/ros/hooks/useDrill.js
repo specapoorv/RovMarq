@@ -15,6 +15,18 @@ export const useDrill = () => {
   const direction = msg.data[0];
   const magnitude = msg.data[1];
 
+  let state = "OFF";
+
+  if (direction === -1) {
+    state = "REVERSED";
+  }
+  else if (direction === 1) {
+    state = "ON"
+  }
+  else {
+    state = "OFF"
+  }
+
   return ({
     connected,
 
@@ -22,6 +34,7 @@ export const useDrill = () => {
       direction,
       magnitude,
       pwm: direction * magnitude,
+      state
     }
   });
 

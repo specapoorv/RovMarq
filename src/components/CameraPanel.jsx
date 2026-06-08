@@ -43,20 +43,19 @@ const SLIDER_CSS = `
 `;
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-
 function Slider({ ctrl, value, onChange }) {
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-white text-xs w-18">{ctrl.label}</span>
+    <div className="flex items-center gap-2 min-w-0">
+      <span className="text-white text-sm w-22 shrink-0">{ctrl.label}</span>
       <input
         type="range"
         min={ctrl.min}
         max={ctrl.max}
         value={value}
         onChange={(e) => onChange(ctrl.key, Number(e.target.value))}
-        className="cam-slider flex-1"
+        className="cam-slider flex-1 min-w-0"
       />
-      <span className="text-gray-400 text-xs w-6 text-right tabular-nums">
+      <span className="text-gray-400 text-sm w-6 shrink-0 text-right tabular-nums">
         {formatValue(ctrl.key, value)}
       </span>
     </div>
@@ -71,9 +70,6 @@ function CameraBlock({ cam, values, onChange }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <p className="text-gray-500 text-xs uppercase tracking-widest mb-0.5">
-        {cam.label}
-      </p>
       {CONTROLS.map((ctrl) => (
         <Slider key={ctrl.key} ctrl={ctrl} value={values[ctrl.key]} onChange={handleChange} />
       ))}
@@ -99,8 +95,8 @@ export function CameraPanel({ cameras = CAMERAS }) {
   return (
     <>
       <style>{SLIDER_CSS}</style>
-      <div className="bg-black border-2 border-red-600 rounded-xl p-3 font-mono">
-        <h2 className="text-red-600 text-2xl font-bold border-b border-red-600 pb-1 mb-2">
+      <div className="bg-black backdrop-blur-sm border-2 border-red-600 rounded-xl p-3 font-mono h-full w-full flex flex-col overflow-hidden">
+        <h2 className="text-red-600 text-2xl font-bold border-b border-red-600 pb-1 mb-1.5">
           Camera Panel
         </h2>
         <select
@@ -112,7 +108,7 @@ export function CameraPanel({ cameras = CAMERAS }) {
             <option key={cam.id} value={cam.id}>{cam.label}</option>
           ))}
         </select>
-        <div className="grid grid-cols-1 gap-x-4 gap-y-2 text-sm">
+        <div className="grid grid-cols-1 gap-x-4 gap-y-4 text-sm">
           {cameras
             .filter((cam) => cam.id === selectedId)
             .map((cam) => (

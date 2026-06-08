@@ -46,41 +46,32 @@ export function RoverInfo() {
   );
 
   return (
-    <div className="bg-black border-2 border-red-600 rounded-lg p-3 w-72 font-mono">
+    <div className="bg-black border-2 border-red-600 rounded-lg p-3 h-full min-h-0 w-full font-mono overflow-hidden">
 
       <h2 className="text-red-600 text-2xl font-bold border-b border-red-600 pb-1 mb-3">
         Rover Info
       </h2>
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-sm">
         <div className="flex flex-col gap-2">
           <div>
             <p className="text-gray-500 text-xs uppercase tracking-widest">Odometry</p>
-            <p className="text-gray-300">x &nbsp;&nbsp;{x}</p>
-            <p className="text-gray-300">y &nbsp;&nbsp;{y}</p>
-            <p className="text-gray-300">θ &nbsp;&nbsp;{theta}</p>
-          </div>
-          <div>
-            <p className="text-gray-500 text-xs uppercase tracking-widest">Velocity</p>
-            <p className="text-gray-300">{velocity} m/s</p>
-          </div>
-          <div>
-            <p className="text-gray-500 text-xs uppercase tracking-widest">Omega</p>
-            <p className="text-gray-300">{omega} rad/s</p>
+            <p className="text-gray-300">({x}, {y}, {theta})</p>
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          <div>
-            <p className="text-gray-500 text-xs uppercase tracking-widest">Mode</p>
-            <p className="text-gray-300">Drive {mode ?? '—'}</p>
-            <p className="text-gray-300">Arm {arm_mode ?? '—'}</p>
-          </div>
           <div>
             <p className="text-gray-500 text-xs uppercase tracking-widest">GNSS</p>
             <p className="text-gray-300 text-xs">Lat {lat}</p>
             <p className="text-gray-300 text-xs">Lon {long}</p>
           </div>
-
+        </div>
+        <div className="flex flex-col gap-2">
+          <div>
+            <p className="text-gray-500 text-xs uppercase tracking-widest">Mode</p>
+            <p className="text-gray-300 text-xs">Drive {mode ?? '—'}</p>
+            <p className="text-gray-300 text-xs">Arm {arm_mode ?? '—'}</p>
+          </div>
         </div>
       </div>
 

@@ -154,7 +154,12 @@ npm install
 ```
 
 ## Running the GUI
-Run using:
+Run the frontend using:
+```bash
+cd ~/AURA/frontend
+npm run dev
+```
+Run the backend using:
 ```bash
 uvicorn app.main:app --port 3001 --reloads
 ```

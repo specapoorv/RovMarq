@@ -2,11 +2,9 @@ import threading
 import rclpy
 from rclpy.node import Node
 from rclpy.executors import SingleThreadedExecutor
-
-# Import the precise ROS2 message definitions your hooks require
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import NavSatFix
-from std_msgs.msg import Float32MultiArray, Int32MultiArray, Bool
+from std_msgs.msg import Float32MultiArray, Int32MultiArray, Bool, Int8, Int32, Float32
 
 from ..core.state import RoverState, state_lock
 
@@ -23,14 +21,27 @@ class TelemetryWorker(threading.Thread):
     def run(self):
         self.node = Node("telemetry_receiver_node")
         
+        # Common rover ROS2 topics
         self.node.create_subscription(Odometry, '/zed/zed_node/odom', self.odom_cb, 10)
         self.node.create_subscription(NavSatFix, '/gnss', self.gnss_cb, 10)
         self.node.create_subscription(Float32MultiArray, '/enc_arm', self.arm_encoders_cb, 10)
         self.node.create_subscription(Float32MultiArray, '/arm_target_angles', self.arm_pwm_cb, 10)
-        self.node.create_subscription(Int32MultiArray, '/motor_pwm', self.drive_pwm_cb, 10)
+        self.node.create_subscription(Int32MultiArray, '/drive_pwm', self.drive_pwm_cb, 10)
         self.node.create_subscription(Float32MultiArray, '/config', self.config_cb, 10)
         self.node.create_subscription(Bool, '/input_space', self.input_space_cb, 10)
         self.node.create_subscription(Bool, '/arm_state', self.arm_state_cb, 10)
+        self.node.create_subscription(Int8, '/arm_mode', self.arm_mode_cb, 10)
+
+        # Science ROS2 topics
+        self.node.create_subscription(Int32MultiArray, '/science/drill/cmd', self.drill_cb, 10)
+        self.node.create_subscription(Int32, '/science/pump/cmd', self.pump_cb, 10)
+        # self.node.create_subscription('/science/servo/lid1/cmd')
+        # self.node.create_subscription('/science/servo/lid2/cmd')
+        # self.node.create_subscription('/science/servo/lid3/cmd')
+        self.node.create_subscription(Float32, '/science/stepper/cmd', self.stepper_cb, 10)
+        self.node.create_subscription(Float32MultiArray, '/science/weights', self.weights_cb, 10)
+        self.node.create_subscription(Float32, '/servo_pos', self.lid_servo_callback, 10)
+        self.node.create_subscription(Int32, '/servo_vel', self.collection_box_cb, 10)
 
         self.executor = SingleThreadedExecutor()
         self.executor.add_node(self.node)
@@ -110,3 +121,44 @@ class TelemetryWorker(threading.Thread):
         with state_lock:
             RoverState["arm_state"] = msg.data
             RoverState["connected_topics"]["arm_state"] = True
+
+    def arm_mode_cb(self, msg: Int8):
+        with state_lock:
+            RoverState["arm_mode"] = msg.data
+            RoverState["connected_topics"]["arm_mode"] = True
+
+    def drill_cb(self, msg: Int32MultiArray):
+        if len(msg.data) >= 2:
+            with state_lock:
+                RoverState["drill"]["direction"] = msg.data[0]
+                RoverState["drill"]["magnitude"] = msg.data[1]
+                RoverState["connected_topics"]["drill"] = True
+
+    def pump_cb(self, msg: Int32):
+        with state_lock:
+            RoverState["pump"] = msg.data
+            RoverState["connected_topics"]["pump"] = True
+
+    def stepper_cb(self, msg: Float32):
+        with state_lock:
+            RoverState["stepper"] = msg.data
+            RoverState["connected_topics"]["stepper"] = True
+
+    def collection_box_cb(self, msg: Int32):
+        with state_lock:
+            RoverState["servo_vel"] = msg.data
+            RoverState["connected_topics"]["servo_vel"] = True
+
+    def weights_cb(self, msg: Float32MultiArray):
+        if len(msg.data) >= 3:
+            with state_lock:
+                RoverState["weights"]["collection_box"] = msg.data[0]
+                RoverState["weights"]["rock_box"] = msg.data[1]
+                RoverState["weights"]["soil_box"] = msg.data[2]
+                RoverState["connected_topics"]["weights"] = True
+
+    def lid_servo_callback(self, msg: Float32):
+        with state_lock:
+            RoverState["servo_pos"] = msg.data
+            RoverState["connected_topics"]["servo_pos"] = True
+

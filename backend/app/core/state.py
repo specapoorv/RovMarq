@@ -48,6 +48,15 @@ class ConfigState(BaseModel):
     velocity: float = 0.0
     omega: float = 0.0
 
+class DrillState(BaseModel):
+    direction: int = 0
+    magnitude: int = 0
+
+class WeightsState(BaseModel):
+    collection_box: float = 0.0
+    rock_box: float = 0.0
+    soil_box: float = 0.0
+
 # Master Schema representing everything the frontend expects
 class RoverStateSchema(BaseModel):
     odometry: OdometryState = Field(default_factory=OdometryState)
@@ -58,6 +67,17 @@ class RoverStateSchema(BaseModel):
     config: ConfigState = Field(default_factory=ConfigState)
     input_space: bool = False
     arm_state: bool = False
+    arm_mode: int = 0
+    mode: int = 0
+    drill: DrillState = Field(default_factory=DrillState)
+    pump: int = 0
+    stepper: float = 0.0
+    servo_pos: float = 0.0
+    servo_vel: int = 0
+    lid1: int = 0
+    lid2: int = 0
+    lid3: int = 0
+    weights: WeightsState = Field(default_factory=WeightsState)
     
     # Track connectivity metrics per subsystem internally
     connected_topics: Dict[str, bool] = Field(default_factory=dict)

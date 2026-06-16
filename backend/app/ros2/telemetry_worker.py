@@ -1,5 +1,4 @@
 import threading
-import rclpy
 from rclpy.node import Node
 from rclpy.executors import SingleThreadedExecutor
 from nav_msgs.msg import Odometry
@@ -31,13 +30,14 @@ class TelemetryWorker(threading.Thread):
         self.node.create_subscription(Bool, '/input_space', self.input_space_cb, 10)
         self.node.create_subscription(Bool, '/arm_state', self.arm_state_cb, 10)
         self.node.create_subscription(Int8, '/arm_mode', self.arm_mode_cb, 10)
+        self.node.create_subscription(Int8, '/mode', self.mode_cb, 10)
 
         # Science ROS2 topics
         self.node.create_subscription(Int32MultiArray, '/science/drill/cmd', self.drill_cb, 10)
         self.node.create_subscription(Int32, '/science/pump/cmd', self.pump_cb, 10)
-        # self.node.create_subscription('/science/servo/lid1/cmd')
-        # self.node.create_subscription('/science/servo/lid2/cmd')
-        # self.node.create_subscription('/science/servo/lid3/cmd')
+        self.node.create_subscription(Int32, '/science/servo/lid1/cmd', self.lid1_cb, 10)
+        self.node.create_subscription(Int32, '/science/servo/lid2/cmd', self.lid2_cb, 10)
+        self.node.create_subscription(Int32, '/science/servo/lid3/cmd', self.lid3_cb, 10)
         self.node.create_subscription(Float32, '/science/stepper/cmd', self.stepper_cb, 10)
         self.node.create_subscription(Float32MultiArray, '/science/weights', self.weights_cb, 10)
         self.node.create_subscription(Float32, '/servo_pos', self.lid_servo_callback, 10)
@@ -144,6 +144,21 @@ class TelemetryWorker(threading.Thread):
             RoverState["stepper"] = msg.data
             RoverState["connected_topics"]["stepper"] = True
 
+    def lid1_cb(self, msg: Int32):
+        with state_lock:
+            RoverState["lid1"] = msg.data
+            RoverState["connected_topics"]["lid1"] = True
+
+    def lid2_cb(self, msg: Int32):
+        with state_lock:
+            RoverState["lid2"] = msg.data
+            RoverState["connected_topics"]["lid2"] = True
+
+    def lid3_cb(self, msg: Int32):
+        with state_lock:
+            RoverState["lid3"] = msg.data
+            RoverState["connected_topics"]["lid3"] = True
+
     def collection_box_cb(self, msg: Int32):
         with state_lock:
             RoverState["servo_vel"] = msg.data
@@ -161,4 +176,9 @@ class TelemetryWorker(threading.Thread):
         with state_lock:
             RoverState["servo_pos"] = msg.data
             RoverState["connected_topics"]["servo_pos"] = True
+
+    def mode_cb(self, msg: Int8):
+        with state_lock:
+            RoverState["mode"] = msg.data
+            RoverState["connected_topics"]["mode"] = True
 

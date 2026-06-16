@@ -12,6 +12,11 @@ class Settings(BaseSettings):
     INFLUXDB_ORG: str = os.getenv("INFLUXDB_ORG", "rover_org")
     INFLUXDB_BUCKET: str = os.getenv("INFLUXDB_BUCKET", "telemetry")
 
+    # IP addresses
+    IP_BASE_MIKROTIK: str = "10.42.0.100"
+    IP_ROVER_MIKROTIK: str = "10.42.0.99"
+    IP_JETSON_ORIN: str = "10.42.0.67"
+
     class Config:
         env_file = ".env"
 

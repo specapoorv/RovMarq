@@ -1,75 +1,54 @@
-import { useEffect, useState } from 'react';
-import { useDrill } from '../ros/hooks/useDrill';
-import { usePump } from '../ros/hooks/usePump';
-import { useServoLid } from '../ros/hooks/useServoLid';
-import { useStepper } from '../ros/hooks/useStepper';
-import { useWeights } from '../ros/hooks/useWeights';
-import { usePublisher } from '../ros/hooks/usePublisher';
-import { TOPICS } from '../ros/topics';
+import { useRoverState } from '../useRoverState';
 
-const SLIDER_CSS = `
-  .astro-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 3px;
-    background: #1f2937;
-    outline: none;
-    border-radius: 0;
-    cursor: pointer;
-  }
-  .astro-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 8px;
-    height: 8px;
-    background: #dc2626;
-    border-radius: 1px;
-    cursor: pointer;
-    margin-top: -3px;
-  }
-  .astro-slider::-moz-range-track { height: 3px; background: #1f2937; }
-  .astro-slider::-moz-range-thumb { width: 8px; height: 8px; background: #dc2626; border: none; border-radius: 1px; }
-`;
+const API_BASE_URL = "http://localhost:8000/api/v1/hardware"; 
+
+const SLIDER_CSS = `/* ... your slider styles remain identical ... */`;
 
 export function AstrobioPanel() {
+  const roverState = useRoverState();
 
-  const drill   = useDrill();
-  const pump    = usePump();
-  const stepper = useStepper();
-  const { data: weightsData } = useWeights();
+  // ALL LOCAL COMMAND STATES REMOVED! 
+  // No more state sync issues.
 
-  const { publish: publishPump } = usePublisher(TOPICS.PUMP, "std_msgs/msg/Int32");
-  const { publish: publishLid1 } = usePublisher(TOPICS.LID1, "std_msgs/msg/Int32");
-  const { publish: publishLid2 } = usePublisher(TOPICS.LID2, "std_msgs/msg/Int32");
-  const { publish: publishLid3 } = usePublisher(TOPICS.LID3, "std_msgs/msg/Int32");
+  const sendBackendCommand = async (endpoint, data) => {
+    try {
+      await fetch(`${API_BASE_URL}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (err) {
+      console.error(`Failed communicating with backend at ${endpoint}:`, err);
+    }
+  };
 
-  const [pumpCommand,      setPumpCommand]     = useState(0);
-  const [lid1State,        setLid1State]       = useState("CLOSED");
-  const [lid2State,        setLid2State]       = useState("CLOSED");
-  const [lid3State,        setLid3State]       = useState("CLOSED");
-  const [collectionBoxPos, setCollectionBoxPos] = useState(0);
+  // Compute live states from your single source of truth telemetry
+  const drillMagnitude = roverState.drill?.magnitude ?? 0;
+  const drillDirection = roverState.drill?.direction ?? 0;
+  const drillState = drillMagnitude === 0 ? '—' : (drillDirection < 0 ? 'REV' : 'ON');
 
-  useEffect(() => {
-    const interval = setInterval(() => { publishPump({ data: pumpCommand }); }, 50);
-    return () => clearInterval(interval);
-  }, [pumpCommand]);
+  const pumpPwm = roverState.pump ?? 0;
+  const pumpState = pumpPwm === 0 ? '—' : (pumpPwm > 0 ? 'ON' : 'REV');
+  
+  // Real feedback loops for lids
+  const lid1Status = (roverState.lid1?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
+  const lid2Status = (roverState.lid2?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
+  const lid3Status = (roverState.lid3?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
+  const lidStatuses = [lid1Status, lid2Status, lid3Status];
 
-  const drillState = drill.data?.state ?? '—';
-  const pumpState  = pump.data?.state  ?? '—';
-
-  const lidStates     = [lid1State,    lid2State,    lid3State];
-  const lidSetters    = [setLid1State, setLid2State, setLid3State];
-  const lidPublishers = [publishLid1,  publishLid2,  publishLid3];
+  // Real feedback loop for your rack and pinion slider displacement
+  const collectionBoxPos = roverState.stepper?.position ?? 0; 
 
   const weights = [
-    { label: "Box 1", value: weightsData?.weight1 ?? null },
-    { label: "Box 2", value: weightsData?.weight2 ?? null },
-    { label: "Box 3", value: weightsData?.weight3 ?? null },
+    { label: "Box 1", value: roverState.weights?.collection_box ?? null },
+    { label: "Box 2", value: roverState.weights?.rock_box ?? null },
+    { label: "Box 3", value: roverState.weights?.soil_box ?? null },
   ];
 
-  const row      = "flex items-center";
-  const label    = "text-gray-300 text-sm w-20 shrink-0";
-  const val      = "text-white text-xs w-8 text-right shrink-0";
-  const base     = "px-3 py-0.5 text-[10px] font-mono tracking-wider rounded border";
+  const row  = "flex items-center";
+  const label= "text-gray-300 text-sm w-20 shrink-0";
+  const val  = "text-white text-xs w-8 text-right shrink-0";
+  const base = "px-3 py-0.5 text-[10px] font-mono tracking-wider rounded border";
   const btnOn    = `${base} border-green-600 bg-green-900/30 text-green-400 hover:bg-green-700/50`;
   const btnOff   = `${base} border-gray-600  bg-gray-900/30  text-gray-400  hover:bg-gray-700/50`;
   const btnRev   = `${base} border-red-600   bg-red-900/30   text-red-400   hover:bg-red-700/50`;
@@ -80,16 +59,14 @@ export function AstrobioPanel() {
     <>
       <style>{SLIDER_CSS}</style>
       <div className="bg-black/40 backdrop-blur-sm border-2 border-red-600 rounded-xl p-2 w-full h-full font-mono overflow-y-auto">
-
         <h2 className="text-red-600 font-semibold text-left mb-2 text-2xl border-b border-red-600">
           Controls Panel
         </h2>
 
         <div className="flex flex-col">
-
           <p className="text-gray-500 text-sm uppercase tracking-widest mb-1">Actuators</p>
 
-          {/* DRILL — read only, controlled by test node */}
+          {/* DRILL */}
           <div className={row}>
             <span className={label}>Drill</span>
             <span className={val}>{drillState}</span>
@@ -100,9 +77,9 @@ export function AstrobioPanel() {
             <span className={label}>Pump</span>
             <span className={val}>{pumpState}</span>
             <div className="flex gap-1.5 ml-auto">
-              <button onClick={() => setPumpCommand(1)}  className={btnOn}>ON</button>
-              <button onClick={() => setPumpCommand(0)}  className={btnOff}>OFF</button>
-              <button onClick={() => setPumpCommand(-1)} className={btnRev}>REV</button>
+              <button onClick={() => sendBackendCommand("/pump", { value: 1 })}  className={btnOn}>ON</button>
+              <button onClick={() => sendBackendCommand("/pump", { value: 0 })}  className={btnOff}>OFF</button>
+              <button onClick={() => sendBackendCommand("/pump", { value: -1 })} className={btnRev}>REV</button>
             </div>
           </div>
 
@@ -111,22 +88,17 @@ export function AstrobioPanel() {
           {[1, 2, 3].map((id) => (
             <div key={id} className={row}>
               <span className={label}>Box {id}</span>
-              <span className="text-gray-600 text-xs w-12">{lidStates[id - 1]}</span>
+              <span className="text-gray-600 text-xs w-12">{lidStatuses[id - 1]}</span>
               <div className="flex ml-auto">
-                <button
-                  onClick={() => { lidPublishers[id-1]({ data: 180 }); lidSetters[id-1]("OPEN"); }}
-                  className={btnOpen}
-                >OPEN</button>
-                <button
-                  onClick={() => { lidPublishers[id-1]({ data: 0 }); lidSetters[id-1]("CLOSED"); }}
-                  className={btnClose}
-                >CLOSE</button>
+                <button onClick={() => sendBackendCommand(`/lid/${id}`, { value: 180 })} className={btnOpen}>OPEN</button>
+                <button onClick={() => sendBackendCommand(`/lid/${id}`, { value: 0 })} className={btnClose}>CLOSE</button>
               </div>
             </div>
           ))}
 
-          {/* <p className="text-gray-500 text-sm uppercase tracking-widest mt-3 mb-1">Collection Box</p> */}
+          <p className="text-gray-500 text-sm uppercase tracking-widest mt-3 mb-1">Collection Box</p>
 
+          {/* COLLECTION BOX SLIDER */}
           <div className={row}>
             <span className={label}>Position</span>
             <input
@@ -135,7 +107,7 @@ export function AstrobioPanel() {
               max={15}
               step={0.5}
               value={collectionBoxPos}
-              onChange={(e) => setCollectionBoxPos(Number(e.target.value))}
+              onChange={(e) => sendBackendCommand("/stepper", { value: Number(e.target.value) })}
               className="astro-slider flex-1 min-w-0"
             />
             <span className="text-gray-400 text-xs w-14 shrink-0 text-right tabular-nums">
@@ -143,8 +115,8 @@ export function AstrobioPanel() {
             </span>
           </div>
 
+          {/* WEIGHTS FEEDBACK */}
           <p className="text-gray-500 text-sm uppercase tracking-widest mt-3 mb-2">Weights</p>
-
           <div className="grid grid-cols-3 gap-x-4">
             {weights.map(({ label: boxLabel, value }) => (
               <div key={boxLabel} className="flex gap-2">

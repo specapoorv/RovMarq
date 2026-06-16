@@ -1,6 +1,4 @@
-import { useEncoderAngles } from '../ros/hooks/useEncoderAngles';
-import { useArmState } from '../ros/hooks/useArmState';
-import { useInputSpace } from '../ros/hooks/useInputSpace';
+import { useRoverState } from '../useRoverState';
 
 // ─── Kinematics config ───────────────────────────────────────────────────────
 const L = { shoulder: 0.46 * 250, elbow: 0.2 * 250, wrist: 0.15 * 250 };
@@ -64,12 +62,14 @@ function GripperJaws({ tipPrev, tip, gripperDeg }) {
 
 // ─── Main component ───────────────────────────────────────────────────────────
 export function ArmVisualizer() {
-  const { connected, data } = useEncoderAngles();
-  const { data: isAutonomous } = useArmState();    // true → autonomous, false → manual
-  const { data: isPosition }   = useInputSpace();  // true → position space, false → joint space
+  const roverState = useRoverState();
+  
+  const connected = roverState.connected;
+  const isAutonomous = roverState.arm_state;
+  const isPosition = roverState.input_space;
 
   // hook returns all angles in DEGREES
-  const { base, shoulder, elbow, pitch, roll, gripper } = data ?? {
+  const { base, shoulder, elbow, pitch, roll, gripper } = roverState.encoder_angles ?? {
     base: 0,
     shoulder: 49,   // ~0.85 rad
     elbow: -60,     // ~-1.05 rad

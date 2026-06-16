@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MapContainer, TileLayer, ImageOverlay, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useGNSS } from '../ros/hooks/useGNSS';
-import { useOdometry } from '../ros/hooks/useOdometry';
+import { useRoverState } from '../useRoverState';
 
 const BOUNDS = [[13.351414, 74.790075], [13.348914, 74.792739]];
 
@@ -24,7 +23,8 @@ function getRoverIcon(yawDeg, zoom) {
 }
 
 function RoverMarker({ followRef }) {
-  const { data: gnssData } = useGNSS();
+  const roverstate = useRoverState();
+  const gnssData = roverstate;
   const { data: odomData } = useOdometry();
   const map = useMap();
   const markerRef = useRef(null);

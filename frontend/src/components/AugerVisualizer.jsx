@@ -1,15 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDrill } from '../ros/hooks/useDrill';
-import { useTopic } from '../ros/hooks/useTopic';
-import { TOPICS } from '../ros/topics';
+import { useRoverState } from '../useRoverState';
 
 export function AugerVisualizer() {
 
-  const drill = useDrill();
-  const pwm = (drill.data?.direction ?? 0) * (drill.data?.magnitude ?? 0);
-
-  const stepper = useTopic(TOPICS.STEPPER, "std_msgs/msg/Float32");
-  const stepperValue = stepper.msg?.data ?? 0;
+  const roverState = useRoverState();
+  const pwm = (roverState.drill?.direction ?? 0) * (roverState.drill?.magnitude ?? 0);
+  const stepperValue = roverState.stepper ?? 0;
 
   const [depth, setDepth] = useState(0);
   const lastTimeRef = useRef(Date.now());

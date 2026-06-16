@@ -3,7 +3,7 @@ import queue
 import rclpy
 from rclpy.node import Node
 from rclpy.executors import SingleThreadedExecutor
-from std_msgs.msg import Int32
+from std_msgs.msg import Int32, Float32, Int32MultiArray
 
 class CommandWorker(threading.Thread):
     """
@@ -21,7 +21,14 @@ class CommandWorker(threading.Thread):
         self.node = Node("command_dispatcher_node")
         
         # Example Publisher: Brightness control
-        self.brightness_pub = self.node.create_publisher(Int32, "/rover/hardware/brightness", 10)
+        # self.brightness_pub = self.node.create_publisher(Int32, "/rover/hardware/brightness", 10)
+        self.drill_pub = self.node.create_publisher(Int32MultiArray, "/science/drill/cmd", 10)
+        self.pump_pub = self.node.create_publisher(Int32, "/science/pump/cmd", 10)
+        self.servo_box_pub = self.node.create_publisher(Int32, "/servo_vel", 10)
+        self.servo_lid1_pub = self.node.create_publisher(Int32, "/science/servo/lid1/cmd", 10)
+        self.servo_lid2_pub = self.node.create_publisher(Int32, "/science/servo/lid2/cmd", 10)
+        self.servo_lid3_pub = self.node.create_publisher(Int32, "/science/servo/lid3/cmd", 10)
+        self.stepper_pub = self.node.create_publisher(Float32, "/science/stepper/cmd", 10)
         
         self.executor = SingleThreadedExecutor()
         self.executor.add_node(self.node)

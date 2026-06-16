@@ -1,34 +1,30 @@
-import { useOdometry } from '../ros/hooks/useOdometry';
-import { useGNSS } from '../ros/hooks/useGNSS';
-import { useConfig } from '../ros/hooks/useConfig';
-import { useArmPWM } from '../ros/hooks/useArmPWM';
-import { useDrivePWM } from '../ros/hooks/useDrivePWM';
-import { useMode } from '../ros/hooks/useMode';
-import { useArmMode } from '../ros/hooks/useArmMode';
+import { useRoverState } from '../useRoverState';
 
 export function RoverInfo() {
-  const { data: odom } = useOdometry();
-  const { data: vel }  = useConfig();
-  const { data: gnss } = useGNSS();
-  const { data: armPWM }   = useArmPWM();
-  const { data: drivePWM } = useDrivePWM();
-  const { data: mode }     = useMode();
-  const { data: arm_mode } = useArmMode();
+  const roverState = useRoverState();
 
-  const x        = odom?.position.x.toFixed(3)      ?? '—';
-  const y        = odom?.position.y.toFixed(3)      ?? '—';
-  const theta    = odom?.position.z.toFixed(3)      ?? '—';
-  const velocity = vel?.velocity.linear.toFixed(2)  ?? '—';
-  const omega    = vel?.velocity.angular.toFixed(2) ?? '—';
-  const lat      = gnss?.latitude.toFixed(6)        ?? '—';
-  const long     = gnss?.longitude.toFixed(6)       ?? '—';
+  const odom = roverState.odometry;
+  const vel = roverState.config;
+  const gnss = roverState.gnss;
+  const armPWM = roverState.arm_pwm;
+  const drivePWM = roverState.drive_pwm;
+  const arm_mode = roverState.arm_mode;
+  const mode = roverState.mode;
+
+  const x        = odom?.position?.x?.toFixed(3)      ?? '—';
+  const y        = odom?.position?.y?.toFixed(3)      ?? '—';
+  const theta    = odom?.position?.z?.toFixed(3)      ?? '—';
+  const velocity = vel?.velocity?.toFixed(2)  ?? '—';
+  const omega    = vel?.omega?.toFixed(2) ?? '—';
+  const lat      = gnss?.latitude?.toFixed(6)        ?? '—';
+  const long     = gnss?.longitude?.toFixed(6)       ?? '—';
 
   const armValues = armPWM
-    ? [armPWM.base, armPWM.shoulder, armPWM.elbow, armPWM.pitch, armPWM.roll, armPWM.gripper]
+    ? [armPWM?.base, armPWM?.shoulder, armPWM?.elbow, armPWM?.pitch, armPWM?.roll, armPWM?.gripper]
     : Array(6).fill(null);
 
   const driveValues = drivePWM
-    ? [drivePWM.front_left, drivePWM.front_right, drivePWM.middle_left, drivePWM.middle_right, drivePWM.back_left, drivePWM.back_right]
+    ? [drivePWM?.front_right, drivePWM?.front_left, drivePWM?.middle_right, drivePWM?.middle_left, drivePWM?.back_right, drivePWM?.back_left]
     : Array(6).fill(null);
 
   const fmt    = (v) => v != null ? v.toFixed(1) : '—';

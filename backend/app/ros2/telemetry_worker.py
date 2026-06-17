@@ -23,7 +23,7 @@ class TelemetryWorker(threading.Thread):
         # Common rover ROS2 topics
         self.node.create_subscription(Odometry, '/zed/zed_node/odom', self.odom_cb, 10)
         self.node.create_subscription(NavSatFix, '/gnss', self.gnss_cb, 10)
-        self.node.create_subscription(Float32MultiArray, '/enc_arm', self.arm_encoders_cb, 10)
+        self.node.create_subscription(Float32MultiArray, '/enc_angles', self.arm_encoders_cb, 10)
         self.node.create_subscription(Float32MultiArray, '/arm_target_angles', self.arm_pwm_cb, 10)
         self.node.create_subscription(Int32MultiArray, '/drive_pwm', self.drive_pwm_cb, 10)
         self.node.create_subscription(Float32MultiArray, '/config', self.config_cb, 10)

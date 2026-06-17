@@ -161,6 +161,6 @@ npm run dev
 ```
 Run the backend using:
 ```bash
-uvicorn app.main:app --port 3001 --reloads
+uvicorn app.main:app --port 8000 --reload
 ```
 

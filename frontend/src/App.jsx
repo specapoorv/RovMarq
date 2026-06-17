@@ -12,6 +12,7 @@ import { MapPanel } from "./components/MapPanel";
 import { ArmVisualizer } from "./components/ArmVisualizer";
 import { AugerVisualizer } from './components/AugerVisualizer';
 import OrinHealthPanel from "./components/OrinHealthPanel";
+import { useRoverState } from "./useRoverState";
 
 import './index.css';
 
@@ -27,41 +28,10 @@ export function useRover() {
 }
 
 function RoverProvider({ children }) {
-  const [telemetry, setTelemetry] = useState(null);
-  const [connected, setConnected] = useState(false);
+  // Use your robust, self-healing HTTP + WebSocket custom hook!
+  const state = useRoverState();
 
-  // Poll telemetry at 10 Hz. Your telemetry.router should expose GET /api/v1/telemetry
-  // returning RoverState as JSON. If you add SSE later, swap this out for EventSource.
-  useEffect(() => {
-    let active = true;
-
-    const poll = async () => {
-      try {
-        const res = await fetch(`${ROVER_API}/api/v1/telemetry`, {
-          signal: AbortSignal.timeout(400),
-        });
-        if (!active) return;
-        if (res.ok) {
-          setTelemetry(await res.json());
-          setConnected(true);
-        } else {
-          setConnected(false);
-        }
-      } catch {
-        if (active) setConnected(false);
-      }
-    };
-
-    poll();
-    const id = setInterval(poll, 100);
-    return () => {
-      active = false;
-      clearInterval(id);
-    };
-  }, []);
-
-  // Central command sender. Components call sendCommand("drill", { direction: 1, magnitude: 50 })
-  // etc. Your hardware.router maps these to the CommandWorker queue.
+  // Central command sender remains perfect
   const sendCommand = useCallback(async (endpoint, payload) => {
     try {
       const res = await fetch(`${ROVER_API}/api/v1/hardware/${endpoint}`, {
@@ -76,7 +46,7 @@ function RoverProvider({ children }) {
   }, []);
 
   return (
-    <RoverContext.Provider value={{ telemetry, connected, sendCommand }}>
+    <RoverContext.Provider value={{ telemetry: state, connected: state.connected, sendCommand }}>
       {children}
     </RoverContext.Provider>
   );
@@ -176,7 +146,7 @@ function App() {
                   <div className="col-span-3 min-h-0"><RoverInfo /></div>
                   <div className="col-span-6 row-span-2 min-h-0"><MapPanel /></div>
                   <div className="col-span-3 min-h-0"><CameraPanel /></div>
-                  <div className="col-span-3 min-h-0"><VisionInfo /></div>
+                  {/* <div className="col-span-3 min-h-0"><VisionInfo /></div> */}
                 </div>
               )}
 

@@ -6,7 +6,9 @@ import { useRoverState } from '../useRoverState';
 
 const BOUNDS = [[13.351414, 74.790075], [13.348914, 74.792739]];
 
-function quatToYawDeg({ x, y, z, w }) {
+function quatToYawDeg(orientation) {
+  if (!orientation) return 0;
+  const { x, y, z, w } = orientation;
   const yawRad = Math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z));
   return yawRad * (180 / Math.PI);
 }
@@ -22,54 +24,56 @@ function getRoverIcon(yawDeg, zoom) {
   });
 }
 
-function RoverMarker({ followRef }) {
+// FIX 1: Explicitly destructure onDisableFollow here
+function RoverMarker({ followRef, onDisableFollow }) {
   const roverstate = useRoverState();
-  const gnssData = roverstate;
-  const { data: odomData } = useOdometry();
+  
+  // FIX 2: Pull orientation directly from your unified roverState object
+  const odomOrientation = roverstate?.orientation; 
+
   const map = useMap();
   const markerRef = useRef(null);
 
-  // disable follow on manual pan/zoom
-    useEffect(() => {
+  // Disable follow mode on manual map interactions
+  useEffect(() => {
     const disable = () => {
-        followRef.current = false;
-        onDisableFollow();   // ← call this to update button state
+      followRef.current = false;
+      if (onDisableFollow) onDisableFollow(); // Safely update parent button status
     };
     map.on('mousedown wheel touchstart', disable);
     return () => map.off('mousedown wheel touchstart', disable);
-    }, [map]);
+  }, [map, onDisableFollow]);
 
-  // update icon on zoom
+  // Update map icon dynamically on zoom changes
   useEffect(() => {
     const onZoom = () => {
       if (!markerRef.current) return;
-      const yawDeg = odomData?.orientation ? quatToYawDeg(odomData.orientation) : 0;
+      const yawDeg = quatToYawDeg(odomOrientation);
       markerRef.current.setIcon(getRoverIcon(yawDeg, map.getZoom()));
     };
     map.on('zoomend', onZoom);
     return () => map.off('zoomend', onZoom);
-  }, [map, odomData]);
+  }, [map, odomOrientation]);
 
-  // update position + yaw
-    useEffect(() => {
-    const lat = gnssData?.latitude ?? 13.349584;  // fallback to map center
-    const lon = gnssData?.longitude ?? 74.791522;
-
-    const yawDeg = odomData?.orientation ? quatToYawDeg(odomData.orientation) : 0;
+  // Track position + yaw changes
+  useEffect(() => {
+    const lat = roverstate?.latitude ?? 13.349584;  // Fallback to map center
+    const lon = roverstate?.longitude ?? 74.791522;
+    const yawDeg = quatToYawDeg(odomOrientation);
 
     if (!markerRef.current) {
-        markerRef.current = L.marker([lat, lon], {
+      markerRef.current = L.marker([lat, lon], {
         icon: getRoverIcon(yawDeg, map.getZoom()),
-        }).addTo(map);
+      }).addTo(map);
     } else {
-        markerRef.current.setLatLng([lat, lon]);
-        markerRef.current.setIcon(getRoverIcon(yawDeg, map.getZoom()));
+      markerRef.current.setLatLng([lat, lon]);
+      markerRef.current.setIcon(getRoverIcon(yawDeg, map.getZoom()));
     }
 
     if (followRef.current) {
-        map.panTo([lat, lon], { animate: true });
+      map.panTo([lat, lon], { animate: true });
     }
-    }, [gnssData, odomData]);
+  }, [roverstate, odomOrientation, map, followRef]);
 
   return null;
 }
@@ -83,7 +87,6 @@ export function MapPanel() {
     setFollowing(true);
   };
 
-  // sync button state when user pans away
   const handleDisableFollow = () => setFollowing(false);
 
   return (
@@ -104,10 +107,10 @@ export function MapPanel() {
           maxNativeZoom={19}
         />
         <ImageOverlay url="/ircground-main.png" bounds={BOUNDS} />
+        {/* Pass down the callback method to the child marker */}
         <RoverMarker followRef={followRef} onDisableFollow={handleDisableFollow} />
       </MapContainer>
 
-      {/* Follow rover button */}
       <button
         onClick={handleFollow}
         style={{

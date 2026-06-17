@@ -72,5 +72,5 @@ async def get_network_config():
     return {
         "base_mikrotik": settings.IP_BASE_MIKROTIK,
         "rover_mikrotik": settings.IP_ROVER_MIKROTIK,
-        "jetson_orin": settings.IP_JETSON_ORIN
+        "orin": settings.IP_JETSON_ORIN
     }

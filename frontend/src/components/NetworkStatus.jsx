@@ -32,7 +32,7 @@ export function NetworkStatus() {
   const devices = [
     { key: "base_mikrotik",  name: "Base Mikrotik" },
     { key: "rover_mikrotik", name: "Rover Mikrotik" },
-    { key: "jetson_orin",    name: "Jetson Orin" },
+    { key: "orin",    name: "Jetson Orin" },
   ];
 
   const dotColor = (online) => {

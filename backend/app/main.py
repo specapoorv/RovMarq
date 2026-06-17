@@ -13,24 +13,26 @@ from .api.v1 import hardware, telemetry, compute, camera
 from .webrtc import router as webrtc_router
 from .ros2.command_worker import CommandWorker
 from .ros2.telemetry_worker import TelemetryWorker
+from .ros2.ping_worker import infrastructure_ping_worker
 from .database.influx_client import influx_logger_task
-ffmpeg_process = None
-@asynccontextmanager
+ 
 
+ffmpeg_process = None
+
+@asynccontextmanager
 async def lifespan(app: FastAPI):
-    # --- STARTUP ---
-    # 1. Initialize ROS2 context
     rclpy.init()
     
     deps.process_executor = ProcessPoolExecutor(max_workers=2)
 
-    # 2. Start Thread 2 (Command Dispatcher)
+    # Start the three workers
     cmd_worker = CommandWorker(deps.command_queue)
     cmd_worker.start()
     
-    # 3. Start Thread 3 (Telemetry Receiver)
     tele_worker = TelemetryWorker()
     tele_worker.start()
+
+    ping_task = asyncio.create_task(infrastructure_ping_worker())
     
     #optional
     #influx_task = asyncio.create_task(influx_logger_task())
@@ -49,7 +51,7 @@ async def lifespan(app: FastAPI):
 
     print("[Camera] FFmpeg stream started.")
     
-    yield
+    yield  
     
     if ffmpeg_process:
         ffmpeg_process.terminate()
@@ -58,18 +60,17 @@ async def lifespan(app: FastAPI):
     # --- SHUTDOWN ---
     print("[Lifespan] Shutting down...")
     
-    # # Cancel background tasks
-    # influx_task.cancel()
-    # try:
-    #     await influx_task
-    # except asyncio.CancelledError:
-    #     pass
+    # Cleanly terminate the background network pinging task
+    ping_task.cancel()
+    try:
+        await ping_task
+    except asyncio.CancelledError:
+        pass
         
     # Shutdown ProcessPool
     deps.process_executor.shutdown(wait=True)
     
     # ROS2 Cleanup
-    # Note: Threads are daemon, but we should be clean
     rclpy.shutdown()
     
     print("[Lifespan] Shutdown complete.")

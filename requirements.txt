@@ -5,3 +5,10 @@ pydantic_settings==2.14.1
 rclpy==3.3.19
 sensor_msgs==4.9.0
 std_msgs==4.9.0
+langgraph>=0.0.10
+vllm>=0.3.0
+torch>=2.0.0
+influxdb-client>=1.36.0
+langchain>=0.1.0
+langchain-openai>=0.0.2
+python-dotenv>=1.0.0

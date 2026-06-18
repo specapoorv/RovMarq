@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const NeonAnveshakLogo = () => {
+export const NeonASRELogo = () => {
   return (
     <svg 
       viewBox="0 0 353 391" 

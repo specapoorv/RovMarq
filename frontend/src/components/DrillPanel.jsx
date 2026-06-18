@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 // Base URL pointing to your running FastAPI server
 const API_BASE_URL = "http://localhost:8000/api/v1/hardware"; 
 
 export function DrillPanel() {
-  const roverState = useRoverState();
+  const systemState = useSystemState();
 
   // Local React state representing [direction/mode, speed]
   const [drillCommand, setDrillCommand] = useState([0, 0]);
@@ -30,7 +30,7 @@ export function DrillPanel() {
   }, [drillCommand]);
 
   // Read the current live telemetry stream from the backend data store
-  const drillPWM = roverState.drill?.magnitude ?? 0;
+  const drillPWM = systemState.drill?.magnitude ?? 0;
 
   return (
     <div className="border border-red-600 rounded-xl p-3 font-mono">

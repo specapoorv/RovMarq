@@ -70,7 +70,8 @@ async def get_network_config():
     so the React frontend can look them up dynamically.
     """
     return {
-        "base_mikrotik": settings.IP_BASE_MIKROTIK,
-        "rover_mikrotik": settings.IP_ROVER_MIKROTIK,
-        "orin": settings.IP_JETSON_ORIN
+        "base_station": settings.IP_BASE_STATION,
+        "remote_system": settings.IP_REMOTE_SYSTEM,
+        "compute_node": settings.IP_COMPUTE_NODE,
+
     }

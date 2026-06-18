@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 import asyncio
 from ...api.deps import get_executor
 from ...compute.local_engine import execute_heavy_coordinate_transform
+from ...compute.agent_engine import run_agent_diagnostics
 
 router = APIRouter()
 
@@ -19,4 +20,13 @@ async def analyze_data(payload: dict, executor = Depends(get_executor)):
         payload
     )
     
+    return result
+
+@router.post("/diagnostics")
+async def run_diagnostics(payload: dict):
+    """
+    Invokes the LangGraph Agent for fault isolation and fix suggestions.
+    """
+    telemetry_data = payload.get("telemetry_history", [])
+    result = await run_agent_diagnostics(telemetry_data)
     return result

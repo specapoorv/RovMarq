@@ -2,11 +2,11 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 import asyncio
 import json
 
-from ...core.state import RoverState, state_lock, RoverStateSchema
+from ...core.state import SystemState, state_lock, SystemStateSchema
 
 router = APIRouter()
 
-@router.get("/state", response_model=RoverStateSchema)
+@router.get("/state", response_model=SystemStateSchema)
 async def get_robot_status():
     """
     Returns a read-only snapshot of the current state.
@@ -14,7 +14,7 @@ async def get_robot_status():
     """
     with state_lock:
         # Exporting via model_validate makes a guaranteed safe snapshot
-        return RoverStateSchema.model_validate(RoverState)
+        return SystemStateSchema.model_validate(SystemState)
 
 
 @router.websocket("/ws")
@@ -31,7 +31,7 @@ async def telemetry_websocket(websocket: WebSocket):
             with state_lock:
                 # Dump it out immediately using Pydantic's optimized engine
                 # which avoids thread collision issues during dictionary iteration
-                state_snapshot = RoverStateSchema.model_validate(RoverState)
+                state_snapshot = SystemStateSchema.model_validate(SystemState)
             
             # 2. Serialize directly to a raw JSON string using Pydantic's native speed
             json_data = state_snapshot.model_dump_json()

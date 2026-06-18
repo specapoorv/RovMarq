@@ -1,15 +1,15 @@
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
-export function RoverInfo() {
-  const roverState = useRoverState();
+export function SystemInfo() {
+  const systemState = useSystemState();
 
-  const odom = roverState.odometry;
-  const vel = roverState.config;
-  const gnss = roverState.gnss;
-  const armPWM = roverState.arm_pwm;
-  const drivePWM = roverState.drive_pwm;
-  const arm_mode = roverState.arm_mode;
-  const mode = roverState.mode;
+  const odom = systemState.odometry;
+  const vel = systemState.config;
+  const gnss = systemState.gnss;
+  const armPWM = systemState.arm_pwm;
+  const drivePWM = systemState.drive_pwm;
+  const arm_mode = systemState.arm_mode;
+  const mode = systemState.mode;
 
   const x        = odom?.position?.x?.toFixed(3)      ?? '—';
   const y        = odom?.position?.y?.toFixed(3)      ?? '—';
@@ -45,7 +45,7 @@ export function RoverInfo() {
     <div className="bg-black border-2 border-red-600 rounded-lg p-3 h-full min-h-0 w-full font-mono overflow-hidden">
 
       <h2 className="text-red-600 text-2xl font-bold border-b border-red-600 pb-1 mb-3">
-        Rover Info
+        System Info
       </h2>
 
       <div className="grid grid-cols-3 gap-x-4 gap-y-2 text-sm">

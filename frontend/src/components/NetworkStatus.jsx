@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 const API_BASE_URL = "http://localhost:8000/api/v1/hardware";
 
 export function NetworkStatus() {
-  const roverState = useRoverState();
+  const systemState = useSystemState();
   
   // Local state to hold the IPs we discover from config.py
   const [ipConfig, setIpConfig] = useState(null);
@@ -26,14 +26,15 @@ export function NetworkStatus() {
   }, []);
 
   // 2. Read live true/false connections from our telemetry WebSocket stream
-  const connections = roverState.connected_topics ?? {};
+  const connections = systemState.connected_topics ?? {};
 
   // 3. Structural layout blueprint (No hardcoded IP strings here!)
-  const devices = [
-    { key: "base_mikrotik",  name: "Base Mikrotik" },
-    { key: "rover_mikrotik", name: "Rover Mikrotik" },
-    { key: "orin",    name: "Jetson Orin" },
+  const deviceLabels = [
+    { key: "base_station", name: "Base Station" },
+    { key: "remote_system", name: "Remote System" },
+    { key: "compute_node", name: "Compute Node" },
   ];
+
 
   const dotColor = (online) => {
     if (online === undefined || online === null) return 'bg-gray-500 animate-pulse';

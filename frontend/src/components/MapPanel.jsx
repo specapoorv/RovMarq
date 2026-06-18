@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MapContainer, TileLayer, ImageOverlay, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 const BOUNDS = [[13.351414, 74.790075], [13.348914, 74.792739]];
 
@@ -26,10 +26,10 @@ function getRoverIcon(yawDeg, zoom) {
 
 // FIX 1: Explicitly destructure onDisableFollow here
 function RoverMarker({ followRef, onDisableFollow }) {
-  const roverstate = useRoverState();
+  const systemState = useSystemState();
   
-  // FIX 2: Pull orientation directly from your unified roverState object
-  const odomOrientation = roverstate?.orientation; 
+  # FIX 2: Pull orientation directly from your unified systemState object
+  const odomOrientation = systemState?.orientation; 
 
   const map = useMap();
   const markerRef = useRef(null);
@@ -57,8 +57,8 @@ function RoverMarker({ followRef, onDisableFollow }) {
 
   // Track position + yaw changes
   useEffect(() => {
-    const lat = roverstate?.latitude ?? 13.349584;  // Fallback to map center
-    const lon = roverstate?.longitude ?? 74.791522;
+    const lat = systemState?.latitude ?? 13.349584;  // Fallback to map center
+    const lon = systemState?.longitude ?? 74.791522;
     const yawDeg = quatToYawDeg(odomOrientation);
 
     if (!markerRef.current) {
@@ -73,7 +73,7 @@ function RoverMarker({ followRef, onDisableFollow }) {
     if (followRef.current) {
       map.panTo([lat, lon], { animate: true });
     }
-  }, [roverstate, odomOrientation, map, followRef]);
+  }, [systemState, odomOrientation, map, followRef]);
 
   return null;
 }
@@ -128,7 +128,7 @@ export function MapPanel() {
           fontFamily: 'monospace',
         }}
       >
-        Follow Rover
+        Follow System
       </button>
     </div>
   );

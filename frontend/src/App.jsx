@@ -1,5 +1,5 @@
 import { NetworkStatus } from "./components/NetworkStatus";
-import { RoverInfo } from "./components/RoverInfo";
+import { SystemInfo } from "./components/SystemInfo";
 import { Title } from "./components/Title";
 import { CameraPanel } from "./components/CameraPanel";
 import CameraFeed from "./components/CameraFeed";
@@ -7,34 +7,34 @@ import CameraFeed from "./components/CameraFeed";
 import { AstrobioPanel } from "./components/AstrobioPanel";
 
 import React, { useState, useEffect, createContext, useContext, useCallback } from "react";
-import { NeonAnveshakLogo } from "./components/NeonAnveshakLogo";
+import { NeonASRELogo } from "./components/NeonASRELogo";
 import { MapPanel } from "./components/MapPanel";
 import { ArmVisualizer } from "./components/ArmVisualizer";
 import { AugerVisualizer } from './components/AugerVisualizer';
 import OrinHealthPanel from "./components/OrinHealthPanel";
-import { useRoverState } from "./useRoverState";
+import { useSystemState } from "./useSystemState";
 
 import './index.css';
 
 // ── API base URL ─────────────────────────────────────────────────────────────
-// Set VITE_ROVER_API in .env for prod; falls back to localhost for dev
-export const ROVER_API = import.meta.env.VITE_ROVER_API ?? "http://localhost:8000";
+// Set VITE_SYSTEM_API in .env for prod; falls back to localhost for dev
+export const SYSTEM_API = import.meta.env.VITE_SYSTEM_API ?? "http://localhost:8000";
 
-// ── Rover Context ─────────────────────────────────────────────────────────────
-export const RoverContext = createContext(null);
+// ── System Context ─────────────────────────────────────────────────────────────
+export const SystemContext = createContext(null);
 
-export function useRover() {
-  return useContext(RoverContext);
+export function useSystem() {
+  return useContext(SystemContext);
 }
 
-function RoverProvider({ children }) {
+function SystemProvider({ children }) {
   // Use your robust, self-healing HTTP + WebSocket custom hook!
-  const state = useRoverState();
+  const state = useSystemState();
 
   // Central command sender remains perfect
   const sendCommand = useCallback(async (endpoint, payload) => {
     try {
-      const res = await fetch(`${ROVER_API}/api/v1/hardware/${endpoint}`, {
+      const res = await fetch(`${SYSTEM_API}/api/v1/hardware/${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -46,9 +46,9 @@ function RoverProvider({ children }) {
   }, []);
 
   return (
-    <RoverContext.Provider value={{ telemetry: state, connected: state.connected, sendCommand }}>
+    <SystemContext.Provider value={{ telemetry: state, connected: state.connected, sendCommand }}>
       {children}
-    </RoverContext.Provider>
+    </SystemContext.Provider>
   );
 }
 
@@ -64,7 +64,7 @@ function App() {
   };
 
   return (
-    <RoverProvider>
+    <SystemProvider>
       <div className="bg-stone-950 w-screen h-screen overflow-hidden relative p-2">
 
         {!isStarting && (
@@ -72,7 +72,7 @@ function App() {
             onClick={handleStart}
             className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer z-50 bg-stone-950"
           >
-            <NeonAnveshakLogo />
+            <NeonASRELogo />
           </div>
         )}
 
@@ -143,7 +143,7 @@ function App() {
               {activeTab === 'navigation' && (
                 <div className="w-full h-full grid grid-cols-12 grid-rows-2 gap-[1vh] overflow-hidden">
                   <div className="col-span-3 min-h-0"><NetworkStatus /></div>
-                  <div className="col-span-3 min-h-0"><RoverInfo /></div>
+                  <div className="col-span-3 min-h-0"><SystemInfo /></div>
                   <div className="col-span-6 row-span-2 min-h-0"><MapPanel /></div>
                   <div className="col-span-3 min-h-0"><CameraPanel /></div>
                   {/* <div className="col-span-3 min-h-0"><VisionInfo /></div> */}
@@ -167,7 +167,7 @@ function App() {
           </div>
         </div>
       </div>
-    </RoverProvider>
+    </SystemProvider>
   );
 }
 

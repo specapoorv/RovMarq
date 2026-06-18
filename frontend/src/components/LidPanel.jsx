@@ -1,16 +1,16 @@
 import { useState } from 'react';
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 const API_BASE_URL = "http://localhost:8000/api/v1/hardware";
 
 export function LidPanel() {
-  const roverState = useRoverState();
+  const systemState = useSystemState();
   
   // KEEP THIS: Purely a UI selection for the web browser dropdown
   const [selectedLid, setSelectedLid] = useState("lid1");
 
   // DYNAMIC COMPUTATION: Pull live values directly from your single source of truth
-  const currentAngle = roverState[selectedLid]?.angle ?? 0;
+  const currentAngle = systemState[selectedLid]?.angle ?? 0;
   
   // Instead of a local state string, derive status directly from the real angle!
   const currentStatus = currentAngle > 90 ? "OPEN" : "CLOSED";

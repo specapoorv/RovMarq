@@ -1,11 +1,11 @@
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 const API_BASE_URL = "http://localhost:8000/api/v1/hardware"; 
 
 const SLIDER_CSS = `/* ... your slider styles remain identical ... */`;
 
 export function AstrobioPanel() {
-  const roverState = useRoverState();
+  const systemState = useSystemState();
 
   // ALL LOCAL COMMAND STATES REMOVED! 
   // No more state sync issues.
@@ -23,26 +23,26 @@ export function AstrobioPanel() {
   };
 
   // Compute live states from your single source of truth telemetry
-  const drillMagnitude = roverState.drill?.magnitude ?? 0;
-  const drillDirection = roverState.drill?.direction ?? 0;
+  const drillMagnitude = systemState.drill?.magnitude ?? 0;
+  const drillDirection = systemState.drill?.direction ?? 0;
   const drillState = drillMagnitude === 0 ? '—' : (drillDirection < 0 ? 'REV' : 'ON');
 
-  const pumpPwm = roverState.pump ?? 0;
+  const pumpPwm = systemState.pump ?? 0;
   const pumpState = pumpPwm === 0 ? '—' : (pumpPwm > 0 ? 'ON' : 'REV');
   
   // Real feedback loops for lids
-  const lid1Status = (roverState.lid1?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
-  const lid2Status = (roverState.lid2?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
-  const lid3Status = (roverState.lid3?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
+  const lid1Status = (systemState.lid1?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
+  const lid2Status = (systemState.lid2?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
+  const lid3Status = (systemState.lid3?.angle ?? 0) > 90 ? "OPEN" : "CLOSED";
   const lidStatuses = [lid1Status, lid2Status, lid3Status];
 
   // Real feedback loop for your rack and pinion slider displacement
-  const collectionBoxPos = roverState.stepper?.position ?? 0; 
+  const collectionBoxPos = systemState.stepper?.position ?? 0; 
 
   const weights = [
-    { label: "Box 1", value: roverState.weights?.collection_box ?? null },
-    { label: "Box 2", value: roverState.weights?.rock_box ?? null },
-    { label: "Box 3", value: roverState.weights?.soil_box ?? null },
+    { label: "Box 1", value: systemState.weights?.collection_box ?? null },
+    { label: "Box 2", value: systemState.weights?.rock_box ?? null },
+    { label: "Box 3", value: systemState.weights?.soil_box ?? null },
   ];
 
   const row  = "flex items-center";

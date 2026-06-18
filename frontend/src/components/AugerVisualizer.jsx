@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 export function AugerVisualizer() {
 
-  const roverState = useRoverState();
-  const pwm = (roverState.drill?.direction ?? 0) * (roverState.drill?.magnitude ?? 0);
-  const stepperValue = roverState.stepper ?? 0;
+  const systemState = useSystemState();
+  const pwm = (systemState.drill?.direction ?? 0) * (systemState.drill?.magnitude ?? 0);
+  const stepperValue = systemState.stepper ?? 0;
 
   const [depth, setDepth] = useState(0);
   const lastTimeRef = useRef(Date.now());

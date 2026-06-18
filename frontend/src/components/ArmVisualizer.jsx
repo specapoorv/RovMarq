@@ -1,4 +1,4 @@
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 // ─── Kinematics config ───────────────────────────────────────────────────────
 const L = { shoulder: 0.46 * 250, elbow: 0.2 * 250, wrist: 0.15 * 250 };
@@ -62,14 +62,14 @@ function GripperJaws({ tipPrev, tip, gripperDeg }) {
 
 // ─── Main component ───────────────────────────────────────────────────────────
 export function ArmVisualizer() {
-  const roverState = useRoverState();
+  const systemState = useSystemState();
   
-  const connected = roverState.connected;
-  const isAutonomous = roverState.arm_state;
-  const isPosition = roverState.input_space;
+  const connected = systemState.connected;
+  const isAutonomous = systemState.arm_state;
+  const isPosition = systemState.input_space;
 
   // hook returns all angles in DEGREES
-  const { base, shoulder, elbow, pitch, roll, gripper } = roverState.encoder_angles ?? {
+  const { base, shoulder, elbow, pitch, roll, gripper } = systemState.encoder_angles ?? {
     base: 0,
     shoulder: 49,   // ~0.85 rad
     elbow: -60,     // ~-1.05 rad

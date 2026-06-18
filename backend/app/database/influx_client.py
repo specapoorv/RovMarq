@@ -2,13 +2,13 @@ import asyncio
 import copy
 #from influxdb_client.client.influxdb_client_async import InfluxDBClientAsync
 #from influxdb_client import Point
-from ..core.state import RoverState, state_lock
+from ..core.state import SystemState, state_lock
 from ..core.config import settings
 
 async def influx_logger_task():
     """
     InfluxDB Continuous Logger (Async Background Task).
-    Periodically samples the thread-safe RoverState.
+    Periodically samples the thread-safe SystemState.
     """
     pass
     # client = InfluxDBClientAsync(
@@ -25,10 +25,10 @@ async def influx_logger_task():
     #     while True:
     #         # 1. Safely acquire lock and copy state
     #         with state_lock:
-    #             current_snapshot = copy.deepcopy(RoverState)
+    #             current_snapshot = copy.deepcopy(SystemState)
             
     #         # 2. Create InfluxDB Point
-    #         point = Point("rover_telemetry") \
+    #         point = Point("system_telemetry") \
     #             .field("brightness", current_snapshot["hardware_brightness"]) \
     #             .field("odom_x", current_snapshot["odom"]["x"]) \
     #             .field("odom_y", current_snapshot["odom"]["y"]) \

@@ -11,9 +11,9 @@ from concurrent.futures import ProcessPoolExecutor
 
 from .api.v1 import hardware, telemetry, compute, camera
 from .webrtc import router as webrtc_router
-from .ros2.command_worker import CommandWorker
-from .ros2.telemetry_worker import TelemetryWorker
-from .ros2.ping_worker import infrastructure_ping_worker
+from .workers.command_worker import CommandWorker
+from .workers.telemetry_worker import TelemetryWorker
+from .workers.ping_worker import infrastructure_ping_worker
 from .database.influx_client import influx_logger_task
  
 
@@ -75,7 +75,7 @@ async def lifespan(app: FastAPI):
     
     print("[Lifespan] Shutdown complete.")
 
-app = FastAPI(title="Rover Backend", lifespan=lifespan)
+app = FastAPI(title="ASRE: Agentic System Reliability Engine", lifespan=lifespan)
 
 # CORS
 app.add_middleware(
@@ -99,4 +99,4 @@ app.include_router(
 
 @app.get("/")
 async def root():
-    return {"message": "Rover Backend Active", "version": "1.0.0"}
+    return {"message": "ASRE Backend Active", "version": "1.0.0"}

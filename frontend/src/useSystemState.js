@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export function useRoverState() {
+export function useSystemState() {
   const [state, setState] = useState({
     network: [],
     odometry: null,

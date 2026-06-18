@@ -2,13 +2,13 @@
 import asyncio
 import platform
 import subprocess
-from app.core.state import state_lock, RoverState
+from app.core.state import state_lock, SystemState
 from app.core.config import settings
 
 HARDWARE_IPS = {
-    "base_mikrotik": settings.IP_BASE_MIKROTIK,
-    "rover_mikrotik": settings.IP_ROVER_MIKROTIK,
-    "orin": settings.IP_JETSON_ORIN
+    "base_station": settings.IP_BASE_STATION,
+    "remote_system": settings.IP_REMOTE_SYSTEM,
+    "compute_node": settings.IP_COMPUTE_NODE
 }
 
 async def infrastructure_ping_worker():
@@ -34,14 +34,14 @@ async def infrastructure_ping_worker():
                 # If return code is 0, the device answered!
                 is_alive = (process.returncode == 0)
                 
-                # Store it straight into RoverState so the frontend can read it
+                # Store it straight into SystemState so the frontend can read it
                 with state_lock:
-                    RoverState["connected_topics"][device_name] = is_alive
+                    SystemState["connected_topics"][device_name] = is_alive
                     
             except Exception as e:
                 print(f"[Ping Error] Failed to ping {device_name}: {e}")
                 with state_lock:
-                    RoverState["connected_topics"][device_name] = False
+                    SystemState["connected_topics"][device_name] = False
                     
         # Pause for 2 seconds before checking the whole network chain again
         await asyncio.sleep(2)

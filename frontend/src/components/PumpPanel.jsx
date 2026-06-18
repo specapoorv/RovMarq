@@ -1,10 +1,10 @@
-import { useRoverState } from '../useRoverState';
+import { useSystemState } from '../useSystemState';
 
 // Base URL pointing to your running FastAPI server
 const API_BASE_URL = "http://localhost:8000/api/v1/hardware";
 
 export function PumpPanel() {
-  const roverState = useRoverState();
+  const systemState = useSystemState();
 
   // --- NEW: Single-Fire API Client ---
   // Sends the structural payload { "value": X } down the FastAPI pipeline
@@ -22,7 +22,7 @@ export function PumpPanel() {
 
   // Pull live data dynamically from telemetry streaming via WebSockets
   // If your state.py handles it as a number (e.g. 0, 1, -1), let's map it cleanly to words:
-  const pumpPwm = roverState.pump ?? 0;
+  const pumpPwm = systemState.pump ?? 0;
   const pumpStateText = pumpPwm === 0 ? 'OFF' : (pumpPwm > 0 ? 'ON' : 'REV');
 
   return (

@@ -1,8 +1,8 @@
-import { useRoverState } from "../useRoverState";
+import { useSystemState } from "../useSystemState";
 
 export function StepperPanel() {
-  const roverState = useRoverState();
-  const stepper = roverState.stepper;
+  const systemState = useSystemState();
+  const stepper = systemState.stepper;
 
   const stepperValue = stepper.data?.value ?? 0;
 

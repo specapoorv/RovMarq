@@ -58,7 +58,7 @@ class WeightsState(BaseModel):
     soil_box: float = 0.0
 
 # Master Schema representing everything the frontend expects
-class RoverStateSchema(BaseModel):
+class SystemStateSchema(BaseModel):
     odometry: OdometryState = Field(default_factory=OdometryState)
     gnss: GNSSState = Field(default_factory=GNSSState)
     encoder_angles: ArmJoints = Field(default_factory=ArmJoints)
@@ -84,4 +84,4 @@ class RoverStateSchema(BaseModel):
 
 # Thread-safe Shared RAM store
 state_lock = Lock()
-RoverState: Dict[str, Any] = RoverStateSchema().model_dump()
+SystemState: Dict[str, Any] = SystemStateSchema().model_dump()
